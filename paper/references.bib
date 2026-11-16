@@ -112,7 +112,7 @@
 
 @techreport{gemmascope2,
   author      = {McDougall, Callum and Conmy, Arthur and Kram{\'a}r, J{\'a}nos and Lieberum, Tom and Rajamanoharan, Senthooran and Nanda, Neel},
-  title       = {Gemma Scope 2 - Technical Paper},
+  title       = {{Gemma Scope 2} -- Technical Paper},
   institution = {Google DeepMind},
   year        = {2025},
   url         = {https://deepmind.google/models/gemma/gemma-scope/},
@@ -129,11 +129,14 @@
   doi     = {10.18653/v1/2024.findings-eacl.52}
 }
 
-@article{li2026pitfalls,
+@inproceedings{li2026pitfalls,
   author  = {Li, Yuxiao and Fastowski, Alina and Zaradoukas, Efstratios and Prenkaj, Bardh and Kasneci, Gjergji},
   title   = {Analysing the Safety Pitfalls of Steering Vectors},
-  journal = {arXiv preprint arXiv:2603.24543},
-  year    = {2026}
+  booktitle = {Findings of the Association for Computational Linguistics: ACL 2026},
+  pages   = {11182--11204},
+  publisher = {Association for Computational Linguistics},
+  year    = {2026},
+  doi     = {10.18653/v1/2026.findings-acl.544}
 }
 
 @inproceedings{lieberum2024gemmascope,
@@ -266,13 +269,13 @@
   year    = {2026}
 }
 
-@article{tan2024analyzing,
-  author  = {Tan, Daniel and Chanin, David and Lynch, Aengus and Kanoulas, Dimitrios and Paige, Brooks and Garriga-Alonso, Adria and Kirk, Robert},
-  title   = {Analyzing the Generalization and Reliability of Steering Vectors},
-  journal = {arXiv preprint arXiv:2407.12404},
-  note    = {ICML 2024 Workshop on Mechanistic Interpretability},
-  url     = {https://openreview.net/forum?id=akCsMk4dDL},
-  year    = {2024}
+@inproceedings{tan2024analyzing,
+  author  = {Tan, Daniel and Chanin, David and Lynch, Aengus and Paige, Brooks and Kanoulas, Dimitrios and Garriga-Alonso, Adri{\`a} and Kirk, Robert},
+  title   = {Analysing the Generalisation and Reliability of Steering Vectors},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume  = {37},
+  year    = {2024},
+  doi     = {10.52202/079017-4417}
 }
 
 @article{templeton2024scaling,
@@ -377,7 +380,7 @@
 
 @misc{openai2025modelspec,
   author       = {{OpenAI}},
-  title        = {OpenAI Model Spec},
+  title        = {{OpenAI} {Model Spec}},
   year         = {2025},
   month        = feb,
   url          = {https://model-spec.openai.com/2025-02-12.html},
@@ -391,4 +394,18 @@
   howpublished = {Hugging Face model repository},
   url          = {https://huggingface.co/neuronpedia/jacobian-lens/tree/4f30bb8/gemma-3-4b-it/jlens/Salesforce-wikitext},
   note         = {Community pre-fit checkpoint for \texttt{google/gemma-3-4b-it}; file \texttt{gemma-3-4b-it\_jacobian\_lens.pt}; revision \texttt{4f30bb8}; MIT License}
+}
+
+@article{elhage2022toy,
+  author  = {Elhage, Nelson and Hume, Tristan and Olsson, Catherine and Schiefer, Nicholas and Henighan, Tom and Kravec, Shauna and Hatfield-Dodds, Zac and Lasenby, Robert and Drain, Dawn and Chen, Carol and Grosse, Roger and McCandlish, Sam and Kaplan, Jared and Amodei, Dario and Wattenberg, Martin and Olah, Christopher},
+  title   = {Toy Models of Superposition},
+  journal = {arXiv preprint arXiv:2209.10652},
+  year    = {2022}
+}
+
+@inproceedings{park2024linear,
+  author  = {Park, Kiho and Choe, Yo Joong and Veitch, Victor},
+  title   = {The Linear Representation Hypothesis and the Geometry of Large Language Models},
+  booktitle = {Proceedings of the 41st International Conference on Machine Learning},
+  year    = {2024}
 }

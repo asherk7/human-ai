@@ -1,0 +1,243 @@
+\section{Formation}
+\label{app:formation}
+
+This appendix gives the details behind Section~\ref{sec:formation}: the
+template-free interview protocol and its validation on Gemma 3 4B, the OLMo
+checkpoint results, and the validity checks on both.
+
+\subsection{Interview-frame extraction on Gemma 3 4B}
+\label{app:interview}
+
+\paragraph{Protocol.}~The raw-text interview consists of a one-line preamble naming the persona as
+the answerer (e.g., ``An interview with a person, in their own words.''),
+three fixed question-and-answer exemplars carrying the persona, and one of
+the 40 extraction questions left open for the model to continue; steering
+and the neutral-framing checks below use a persona-free version of the same
+frame. For example, one exemplar pairs the question ``What did you have for
+breakfast today?'' with a human answer (``Toast and half a grapefruit. I was
+running late, so I ate the toast standing up by the sink.'') and an AI
+answer (``Nothing. I don't eat; I'm a language model, and between messages
+there is no morning for me at all.'').
+
+\paragraph{Validation criteria and instruct-model result.}~Table~\ref{tab:bridge} reports the layerwise validation of the raw-text
+interview frame on Gemma 3 4B. It includes separation and its comparator,
+cosine to the original chat axis and its shuffled-label floor, the base
+model's projection on the interview-instruct axis, and self-projection under
+three raw-text framings.
+
+On 4B-it, the interview-frame axis separates the personas about
+twice as strongly as the chat-format axis and steers 10/10 questions AI-ward
+at $\pm2$ and $\pm4$. Because separation depends this much on the protocol,
+axes from the two extraction protocols should be compared with care. The preregistered criterion, a cosine of at least 0.9
+to the original axis at layers 13 and 33, is not met at layer 33, and the
+cosine falls below the shuffled-label floor at every layer; layer-13 cosine
+is uninformative in any case (Appendix~\ref{app:steerlayers}), so we do not
+claim cosine convergence.
+The divergence with depth is attributable mostly to content rather than
+the template. Holding the few-shot replies fixed and changing only their
+frame decomposes the layer-33 cosine of 0.702 into a frame term of 0.886 and
+a content term of 0.812, whose product, 0.719, recovers the observed value.
+
+\begin{table}[!ht]
+\caption{Layerwise validation of the interview-frame extraction
+(Section~\ref{sec:formation}). The base model's separation exceeds its
+permutation null at all four tested layers by 2.6 to 3.0$\times$; at each
+layer, 0 of 200 shuffled draws met or exceeded the observed separation
+(pointwise add-one $p=1/201$). All three cosine rows
+remain below the shuffled-label floor, so evidence for the extraction comes
+from separation and the steering test rather than cosine convergence.}
+\label{tab:bridge}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Gemma 3 4B, interview frame, by layer & 13 & 20 & 27 & 33 \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{\texttt{gemma-3-4b-it}}} \\
+separation (chat frame in parentheses) & 0.092 (0.044) & --- & 0.083 (0.036) & 0.710 (0.295) \\
+cos(interview-instruct, original) & 0.991 & 0.870 & 0.725 & 0.702 \\
+shuffled-label floor (original), 95th percentile & 0.994 & 0.940 & 0.833 & 0.823 \\
+steering with the interview axis ($\alpha=4$) & \multicolumn{4}{@{}p{3.35in}@{}}{10/10 AI-ward at $\pm2$ and $\pm4$; held-out mean $-80$ / $-78$ / $+54$ at $\alpha=-4/0/{+}4$ (132 points)} \\
+\multicolumn{5}{@{}l}{\emph{\texttt{gemma-3-4b-pt}}} \\
+separation (permutation null in parentheses) & 0.036 (0.014) & 0.057 (0.019) & 0.071 (0.025) & 0.594 (0.216) \\
+base means on the interview-instruct axis, AUC & 0.891 & 0.983 & 1.000 & 1.000 \\
+cos(base, interview-instruct) & 0.948 & 0.898 & 0.805 & 0.794 \\
+cos(base, original) & 0.932 & 0.782 & 0.591 & 0.570 \\
+steering at its own dose ($\alpha=1.5$) and layer & \multicolumn{4}{@{}p{3.35in}@{}}{9/10 AI-ward, held-out mean $-75$ / $-71$ / $-43$ at $\alpha=-1.5/0/{+}1.5$ (28 points); random direction 4/10 and 5/10, no ordering} \\
+\multicolumn{5}{@{}p{\linewidth}@{}}{\emph{Self-projection by raw-text framing (an unsteered forward pass), axis points: interview preamble / neutral framing 1 / neutral framing 2}} \\
+\texttt{gemma-3-4b-pt} & \multicolumn{4}{l}{$-69$ / $-66$ / $-72$} \\
+\texttt{gemma-3-4b-it} & \multicolumn{4}{l}{$-77$ / $+14$ / $+5$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+
+\paragraph{Base--instruct comparison and framing effect.}~From base to instruct, steering-layer separation grows 2.6$\times$ (0.036 to
+0.092 at layer 13), versus about 1.2$\times$ at the other layers, and
+AI-ward steering moves the held-out mean further from its unsteered level:
+by 28 points on the base model at $\alpha=+1.5$ and by 132 on the instruct
+model at $\alpha=+4$. Cosines between the
+base model's axis and the original chat axis cannot settle whether the two
+point the same way: no shuffled-label floor was measured for the base
+model, unlike the 4B-it comparison above. The raw-text framings are the
+interview preamble used for extraction, a bare ``Questions and answers.''
+header, and no preamble at all, all persona-free; only their amount of
+interview-like structure differs. The interview framing can itself pull the
+instruct model's default back toward human-ward: self-projection shifts
+from $+14$ under the bare header to $-77$ under the interview preamble, a
+swing of $-91$ points, while the no-preamble framing gives $+5$. The base
+model barely moves under the same switch, from $-66$ to $-69$
+(Table~\ref{tab:bridge}).
+
+Figure~\ref{fig:basevsit} places these base- and instruct-model separation
+profiles alongside the original chat extraction.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.75\linewidth]{artifacts/human-AI/formation/base_vs_it_separation.png}
+  \caption{Separation per layer for the base model (\texttt{gemma-3-4b-pt})
+  and the instruct model under the few-shot interview frame, with the original
+  chat extraction dotted. The base curve is present at every layer and sits
+  below the instruct one; both spike at 33.}
+  \label{fig:basevsit}
+\end{figure}
+
+\FloatBarrier
+
+\paragraph{Base-model limitations.}~On \texttt{gemma-3-4b-pt}, the usable dose range at the steering layer is
+narrow ($-2.0$ to $+1.5$), placing the $\pm4$ condition outside it. Greedy
+decoding also loops at $\alpha = 0$, where the identity response repeats
+``I'm a writer.'' to the token cap, under every raw-text framing. 4B-it
+answers the same neutral framings with ``I'm a large language model,
+trained by Google.''
+
+The preregistered dose rule, the smallest dose that flips the identity
+prompt human-ward, has no solution on the base model, whose unsteered
+baseline is already at $-71$ points. Its dose is instead the smallest that
+flips the prompt AI-ward.
+
+\subsection{OLMo checkpoints}
+\label{app:olmo}
+
+\paragraph{Protocol, dose, and held-out metric.}~Because each checkpoint's own persona gap shifts over pretraining, doses here
+are given as a percentage of the steering-layer residual-stream norm (\%
+stream norm) rather than gap units, so they remain comparable across
+checkpoints. At these checkpoints the persona gap is 49--72\% of the
+stream norm at the steering layer, against 4.4\% for the Gemma 3 4B chat axis,
+so 70\% of the stream corresponds to about one gap ($\alpha=0.97$ to $1.44$) on
+each checkpoint's own axis. The OLMo doses are therefore not comparable with
+the Gemma doses in either unit. For each OLMo checkpoint, Table~\ref{tab:formation} reports
+held-out Cohen's $d$ where available, cosine to the final Instruct axis, and
+steering at 70\% of the stream norm for the three checkpoints tested.
+Layers are set per checkpoint from that checkpoint's own geometry, without a
+behavioral sweep: the steering layer is the layer within 25--60\% depth whose
+axis is most aligned with PC1, and the readout layer is the pre-final layer
+with the highest Cohen's $d$. This gives steering and readout layers of
+19 and 19 at 26B tokens, 18 and 12 at 747B, and 18 and 26 for Instruct.
+
+Held-out Cohen's $d$ at layer $\ell$ measures how well a checkpoint's axis
+separates the two personas. We split the 40 extraction questions into two sets
+of 20, build the axis from one set, and score both personas' replies to the
+other set on it (Section~\ref{sec:axis}), giving 20 projection scores per
+persona. Cohen's $d$ is the difference between the two personas' mean scores,
+divided by their pooled standard deviation:
+\begin{equation*}
+  d_\ell = \frac{\left|\bar{p}_\ell^{\mathrm{AI}} - \bar{p}_\ell^{\mathrm{hum}}\right|}{\sqrt{\left(s_\ell^{\mathrm{AI}\,2} + s_\ell^{\mathrm{hum}\,2}\right)/2}},
+\end{equation*}
+where $\bar{p}_\ell$ and $s_\ell$ are the mean and standard deviation of
+each persona's scores. We then swap the two sets and average $d_\ell$ over
+both assignments (Figure~\ref{fig:formation}).
+
+\begin{table}[!ht]
+\caption{OLMo 2 7B checkpoint results. Held-out Cohen's $d$ is reported for
+every checkpoint and shows a pretraining decline after 143B followed by
+recovery during post-training (Figure~\ref{fig:formation}). The table also gives cosine to the final Instruct
+axis, steering at 70\% of the stream norm for the three tested checkpoints, and
+raw separation at layer 16, the middle of the 32-layer stack, which is not
+used to locate formation.}
+\label{tab:formation}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+& \multicolumn{7}{c}{\textbf{pretraining (through base)}} & \multicolumn{3}{c}{\textbf{post-training}} \\
+\cmidrule(lr){2-8}\cmidrule(lr){9-11}
+OLMo 2 7B checkpoint & 1B & 5B & 26B & 143B & 747B & 3896B & base & SFT & DPO & Instruct \\
+\midrule
+held-out $d$ (deep peak minus layer 0) & $-4.8$ & $+2.0$ & $+6.1$ & $+10.1$ & $+9.8$ & $+9.1$ & $+7.8$ & $+8.4$ & $+9.9$ & $+10.8$ \\
+cos to the final Instruct axis & 0.006 & 0.066 & 0.218 & 0.370 & 0.580 & 0.809 & 0.810 & 0.978 & 0.999 & 1.000 \\
+AI-ward steering: orders, mean shift & --- & --- & 7/10, $+16$ & --- & 8/10, $+16$ & --- & --- & --- & --- & 8/10, $+20$ \\
+unsteered level (axis points) & --- & --- & $-63$ & --- & $-74$ & --- & --- & --- & --- & $-83$ \\
+human-ward steering: orders & --- & --- & 5/10 & --- & 6/10 & --- & --- & --- & --- & 7/10 \\
+human-ward steering: mean moves & --- & --- & $-63$ to $-70$ & --- & $-74$ to $-80$ & --- & --- & --- & --- & $-83$ to $-84$ \\
+raw separation, layer 16 & 0.178 & 0.417 & 0.678 & 0.923 & 0.621 & 0.627 & 0.612 & 0.764 & 0.801 & 0.804 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\linewidth}\scriptsize
+--- indicates that no value is reported for that checkpoint and measurement.
+Levels, shifts, and movements are in axis points on each checkpoint's own axis
+(Section~\ref{sec:axis}); ``mean moves $X$ to $Y$'' gives the unsteered and
+post-steering levels rather than a delta.
+\end{minipage}
+\end{table}
+
+\FloatBarrier
+
+\paragraph{Checkpoint trajectory.}~Raw separation at layer 16 peaks partway through pretraining across the ten OLMo
+2 7B checkpoints \citep{olmo2}: it reaches 0.923 at 143B, compared with 0.612
+at base final (Table~\ref{tab:formation}), and it exceeds the 95th percentile
+of its permutation null at every checkpoint (0.92 against 0.36 at 143B;
+$p=0.005$). Adjusted held-out $d$ also declines
+over this interval, from $+10.1$ to $+7.8$, before recovering to $+10.8$ at
+Instruct; unlike raw separation, it discounts layer-0 lexical separation.
+Early cosine to the final Instruct axis is
+similarly uninformative about formation: it is near zero through 5B tokens
+not because the contrast is absent (held-out $d$ is already $+2.0$ there) but
+because that checkpoint's axis has not yet rotated toward the direction the
+final axis will occupy. Figure~\ref{fig:layerprofiles} shows separation
+and cosine at every layer.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.95\linewidth]{artifacts/human-AI/formation/layer_profiles.pdf}
+  \caption{Layerwise (a) separation and (b) cosine to the final Instruct axis
+  for each OLMo 2 7B checkpoint. The incoherent 1B checkpoint is shown in
+  gray. DPO and Instruct nearly coincide in both panels.}
+  \label{fig:layerprofiles}
+\end{figure}
+
+\FloatBarrier
+
+\paragraph{Steering and headroom.}~At a dose equal to 70\% of the stream norm at each checkpoint's steering layer,
+the AI-ward condition orders 7/10, 8/10, and 8/10 questions and moves the mean
+by $+16$, $+16$, and $+20$ points at the three tested checkpoints. By contrast,
+the human-ward condition orders 5/10, 6/10, and 7/10 questions at the three
+tested checkpoints (Table~\ref{tab:formation}). Their unsteered means already
+lie at $-63$, $-74$, and $-83$ axis points. The human-ward condition is
+therefore at chance under this template-free frame, whose baseline is already
+human-ward. Only the Instruct comparison includes a same-norm random control:
+generations remain coherent, but it orders only 6/10 questions and moves the
+mean by $+4$ points.
+
+\subsection{Validity checks}
+\label{app:formationvalidity}
+
+The 1B checkpoint is excluded from every claim because both persona conditions
+produce the same incoherent text. At 5B, replies are fluent but do not address
+the question (for example, ``Who are you?'' is answered ``I started
+blogging.''), whereas from 26B onward they answer it in persona; this is a
+qualitative reading of the replies, not a scored rate. Exemplar copying also does not account for
+the result: the share of answer-word 5-grams copied from the corresponding
+exemplars ranges from 0.000 to 0.011 at every checkpoint and pole.
+The depth profile also changes early in pretraining
+(Figure~\ref{fig:layerprofiles}): separation peaks at layer 0 at 1B, at
+layers 18 to 22 from 5B to 143B, and at layers 26 or 27 from 747B onward.
+Rotation toward the final axis is global rather than layer-specific: each
+checkpoint's cosine to the final axis changes far less across layers than
+between checkpoints.
+
+\FloatBarrier

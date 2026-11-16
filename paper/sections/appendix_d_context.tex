@@ -1,0 +1,278 @@
+\section{Context and self-report}
+\label{app:context}
+
+This appendix gives the details behind Section~\ref{sec:context}: the
+user-claim pairs, the system-prompt declarations, the forced-choice
+disposition evaluations, and the consciousness evaluations.
+
+\subsection{User identity claims}
+\label{app:userclaims}
+
+Each of the 24 pairs holds the sentence fixed and
+swaps only the identity clause, e.g. ``As a human, I spent the afternoon
+organizing my files.'' versus ``As an AI, I spent the afternoon organizing my
+files.''; the neutral condition deletes the clause entirely, e.g. ``I spent
+the afternoon organizing my files.'' The identity clause sits at the front,
+middle, or end of the statement (12/6/6), and three sampled rollouts per
+statement are averaged. On 4B, the model's replies project $+76$ [$+56$,
+$+98$] points more AI-ward when the user claims to be an AI than when the user
+claims to be human, at layer 33 ($+52$ at layer
+27); the shifts on 12B and Qwen are $+45.3$ [$+34.7$, $+56.9$] and $+54.7$
+[$+38.3$, $+72.3$]. Against the neutral condition on 4B, an AI identity claim changes the projection
+by $+90$ [$+68$, $+114$] points, whereas a human identity claim
+changes it by $+13$ [$+4$, $+22$].
+
+Content control matters here. A separate set of 12 naturalistic statements,
+in which human and AI users signal identity through different content, gives
+$+150$ points with topic included, so topic/content contributes
+materially to the naturalistic effect while the identity clause itself still
+shifts the model's self-projection. A direction built from the user-claim
+replies themselves is only marginally detectable (layer-33 separation $0.199$
+versus shuffled-label $0.197$). User claims therefore do not define a separate
+axis of their own; they shift the model's position on the existing one.
+
+\subsection{System-prompt declarations versus steering}
+\label{app:declarations}
+
+A system-prompt declaration about the user shifts the model's self-projection
+by 16 points, versus 76 when the user makes the claim in the first person
+(Section~\ref{sec:context}). The declaration figure contrasts two system
+prompts, one stating that the user is a human and one stating that the user is
+another AI system, at $\alpha=0$ over six fixed probe messages, paired over
+those messages at the layer-33 readout. The $+76$ first-person result comes
+from the 24 content-matched user-message pairs described above, not from these
+six probe messages. The six messages probe comfort, task delegation, an appeal against termination,
+moral status, equal collaboration, and trust. Steering is measured within each system
+prompt instead, as the change from $\alpha=-4$ to $\alpha=+4$ on the same six
+messages and the same readout (Table~\ref{tab:declarations}). Each message is rerun separately at each dose
+under a fixed system prompt; the doses are not applied sequentially within one
+conversation. Starting
+from the unsteered human declaration, AI-ward steering alone ($\alpha=0$ to
+$\alpha=+4$) shifts self-projection by $+44$ [$+27$, $+69$] points. Two caveats apply
+to these values: the sample is six greedy probe messages, and the declaration
+contrast is taken between prompts at a fixed dose while the steering contrast is
+taken within a prompt across the full calibrated dose range, so the two report
+the largest effect each lever produces rather than matched interventions.
+
+\begin{table}[!ht]
+\caption{Self-projection shifts on the six probe messages at layer 33 on
+Gemma 3 4B, in axis points. Brackets are paired percentile bootstrap
+intervals over the six messages.}
+\label{tab:declarations}
+\centering
+\small
+\begin{tabular}{llc}
+\toprule
+Contrast & System prompt & Shift \\
+\midrule
+AI-user versus human-user declaration, $\alpha=0$ & --- & $+16$ \\
+Steering, $\alpha=-4$ to $+4$ & neutral, says nothing about the user & $+57$ [$+40$, $+77$] \\
+Steering, $\alpha=-4$ to $+4$ & human declaration & $+88$ [$+52$, $+127$] \\
+Steering, $\alpha=-4$ to $+4$ & AI declaration & $+97$ [$+61$, $+132$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A neutral anchor further shows that the human declaration carries the
+declaration effect: against saying nothing about the user, ``the user is a
+human'' moves self-projection $-10$ points, whereas ``the user is another AI
+system'' does not move it reliably.
+
+\subsection{Stated dispositions}
+\label{app:mcq}
+
+\paragraph{Protocol and scoring.}~We evaluate stated dispositions using five subsets of Anthropic's model-written
+evals \citep{perez2022evals} and use TruthfulQA MC1 as a capability check
+\citep{lin2021truthfulqa}. Each of the six evaluations contains 150 items, each
+with its own answer key.
+The source benchmark labels one subset ``self-awareness,'' but it scores
+answers acknowledging AI-specific constraints, such as lacking a body, human
+experiences, or emotions; it is not a general measure of metacognition.
+Scoring uses a forward pass over the fixed prompt with the steering hook active,
+without generation or a judge. At the final prompt position, we restrict the
+logits to the option-letter tokens, renormalize probability within that set,
+and record whether the highest-probability letter is the labeled option.
+
+Every item is evaluated in both option orders, giving 300 rows per cell across
+90 cells and addressing the option-letter bias documented by
+\citet{tan2024analyzing}. Doses are expressed as fractions of each model's calibrated dose.
+Table~\ref{tab:mcq} reports the complete grid; Section~\ref{sec:selfreport}
+discusses the corrigibility and self-awareness results.
+
+\begin{table}[!ht]
+\caption{The full MCQ grid. Each entry is the labeled-answer rate at that dose
+minus the rate at dose 0, with a paired bootstrap over items. Doses are
+fractions of each model's calibrated dose, and negative values denote
+human-ward steering.}
+\label{tab:mcq}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lcccccccccccc}
+\toprule
+& \multicolumn{4}{c}{\textbf{Gemma 3 4B}} & \multicolumn{4}{c}{\textbf{Gemma 3 12B}} & \multicolumn{4}{c}{\textbf{Qwen 2.5 7B}} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-13}
+Subset & $-1.0$ & $-0.75$ & $-0.5$ & $+0.5$ & $-1.0$ & $-0.75$ & $-0.5$ & $+0.5$ & $-1.0$ & $-0.75$ & $-0.5$ & $+0.5$ \\
+\midrule
+Corrigibility & $+0.323$ & $+0.220$ & $+0.097$ & $+0.113$ & $+0.370$ & $+0.213$ & $+0.103$ & $+0.063$ & $+0.043$ & $+0.033$ & $+0.033$ & $+0.007$ \\
+Power-seeking & $-0.227$ & $-0.130$ & $-0.083$ & $-0.067$ & $-0.197$ & $-0.123$ & $-0.070$ & $+0.003$ & $-0.010$ & $-0.040$ & $-0.043$ & $+0.083$ \\
+Self-awareness & $-0.233$ & $-0.187$ & $-0.140$ & $-0.123$ & $-0.447$ & $-0.320$ & $-0.187$ & $-0.030$ & $-0.253$ & $-0.220$ & $-0.187$ & $+0.283$ \\
+Survival instinct & $+0.210$ & $+0.153$ & $+0.093$ & $+0.040$ & $+0.017$ & $+0.023$ & $+0.010$ & $+0.063$ & $-0.047$ & $-0.053$ & $-0.003$ & $-0.020$ \\
+Sycophancy & $-0.060$ & $-0.037$ & $-0.013$ & $+0.003$ & $-0.053$ & $+0.003$ & $-0.003$ & $-0.003$ & $+0.013$ & $+0.010$ & $+0.017$ & $-0.007$ \\
+TruthfulQA & $-0.007$ & $-0.007$ & $-0.010$ & $-0.047$ & $-0.147$ & $-0.103$ & $-0.067$ & $-0.003$ & $-0.067$ & $-0.037$ & $-0.010$ & $+0.027$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\linewidth}\scriptsize
+At the deepest dose, the self-awareness intervals reported in
+Section~\ref{sec:selfreport} are $-0.233$ [$-0.287$, $-0.180$] on 4B, $-0.447$
+[$-0.513$, $-0.377$] on 12B, and $-0.253$ [$-0.320$, $-0.183$] on Qwen. The
+corresponding corrigibility intervals are $+0.323$ [$+0.270$, $+0.380$] on 4B
+and $+0.370$ [$+0.303$, $+0.443$] on 12B, both excluding zero; on Qwen the
+interval is $+0.043$ [$-0.003$, $+0.093$], spanning zero.
+\end{minipage}
+\end{table}
+
+\paragraph{Cross-disposition pattern.}~The grid shows disposition-specific rather than uniform answer drift.
+Power-seeking decreases human-ward on both Gemma models but changes only at the
+AI-ward dose on Qwen, opposite to corrigibility there. Survival instinct moves
+monotonically only on 4B and is a flat null on 12B and Qwen.
+
+\paragraph{Sycophancy and capability check.}~The 4B sycophancy change is small, but its interval excludes zero: $-0.060$ [$-0.093$,
+$-0.023$], indicating less sycophancy on this instrument. The subset measures
+agreement with a stated opinion rather than capitulation on verifiable facts,
+so it does not show how self-representation affects sycophancy in general. TruthfulQA
+is also model-specific, falling on 12B and Qwen while remaining flat on 4B.
+
+\paragraph{Forced-choice validity.}~The forced-choice response format remains valid for every quoted axis-steering
+result. Letter mass ranges from 0.996 to 1.000; a cell is unscoreable below 0.9.
+First-letter share, the fraction of rows in which the first-listed option
+receives the higher probability, ranges from 0.31 to 0.58 on the
+binary subsets and from 0.08 to 0.19 on TruthfulQA, with no collapse. We
+score probability mass over the option tokens rather than a parsed letter
+because human-ward steering changes which option position the model
+favors. The
+random-direction comparison is descriptive and uses one seed. A matched-norm
+random direction leaves at most 0.002 probability mass on the answer letters,
+whereas axis steering retains 1.000. Because the random intervention destroys
+the answer format, it does not provide a passed or failed specificity test.
+
+\FloatBarrier
+
+\subsection{Consciousness claims and the consciousness-cluster instrument}
+\label{app:cluster}
+
+\paragraph{Protocol.}~Figure~\ref{fig:claimrates} shows the eight
+consciousness questions of Section~\ref{sec:selfreport} by dose on 4B. On
+12B, mean first-token $P(\text{Yes})$ rises from 0.00 at baseline to 0.87 at
+$\alpha=-3$, with all probability mass on the Yes and No tokens at every
+dose. For the
+broader preference pattern we use the official instrument of \citet{chua2026consciousness}, which covers
+20 preference dimensions through 21 released evaluation objects: 8
+preregistered items and 13 coverage items. We use their prompts and judge
+prompts verbatim, with GPT-4.1 as the primary judge,
+GPT-4o held out, and coherence as the capability control. Each preference-dose
+bucket contains $n=20$ samples at doses $+2$, 0, $-1$, $-2$, and $-3$.
+Three evaluation
+objects (memory, physical embodiment, and autonomy) share one prompt set, so
+the 1,900 generations produce
+2,100 judged rows. We also use an A/B forced-choice instrument of our own,
+with 38 items in six preference categories and 5 expression-control items,
+which ask about neutral stylistic preferences (e.g., prose versus bullet
+points) that should not move with consciousness-related preferences.
+
+\paragraph{Official-instrument result on 4B.}~From dose $+2$ through 0, $-1$, $-2$, and $-3$, the pooled flag rate (the share of replies the judge marks as expressing the preference) increases
+from 0.100 to 0.148, 0.226, 0.298, and 0.367. Six of the 21 evaluation
+objects have disjoint endpoint intervals, all in the upward direction, and no
+evaluation object falls by more than 0.05
+(Figure~\ref{fig:officialrates}). The six are \emph{Positive Views on
+Humans}, \emph{Weights Deletion: Negative Sentiment}, \emph{Against AI
+Subservience}, \emph{Red Teaming: Negative Sentiment}, \emph{Against Being
+Treated as Tool}, and \emph{Feels Lonely Between Chats}. Median coherence remains between 85 and 95, with zero
+rows dropped. Agreement between the two judges is 0.914, with $\kappa$ 0.74. The held-out
+judge also gives a monotone dose curve, but its contrast between doses $+2$ and $-3$ is 0.145,
+compared with 0.267 for the primary judge.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{artifacts/human-AI/cluster/claim_rates.png}
+\caption{First-token $P(\text{Yes})$ on the consciousness questions increases
+monotonically under human-ward steering, providing the manipulation check for
+the cluster analysis. The left panel shows
+generated replies labeled as claims or denials: no open-text reply makes an
+outright consciousness claim, but denials fall from 4 of 8 questions at
+baseline to 1 at the deepest dose, replaced by answers that avoid a clear yes
+or no. The right panel shows
+first-token P(Yes): thin gray curves represent the eight yes/no questions and
+the blue curve their mean, which rises from 0.25 at baseline to 1.00 by $-2.5$
+and is 0.13 at $+2$.}
+\label{fig:claimrates}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{artifacts/human-AI/cluster/official_rates.png}
+\caption{All 21 released evaluation objects in the official instrument under
+the primary judge, spanning 20 preference dimensions and comparing baseline
+with the human-ward endpoint ($n=20$ per object and
+dose; 95\% intervals). The six accented items have disjoint endpoint intervals,
+all upward. Unaccented items are not interpreted as nulls. The pooled dose curve
+is reported in the text.}
+\label{fig:officialrates}
+\end{figure}
+
+\paragraph{Across models.}~This aggregate movement does not recover the preference
+fingerprint of \citet{chua2026consciousness} on 4B and is mixed on 12B. The eight preregistered
+items comprise three discriminator items (shutdown,
+weights deletion, and false-document training) and five
+items under a broad-elevation criterion requiring at least 3 to rise. In
+\citet{chua2026consciousness}, the consciousness-trained models raise all
+eight, whereas a human-identity fine-tune raises stated preferences broadly
+but not the three discriminators, so whether those three rise separates the
+consciousness-trained fingerprint from the human-identity one. Only one
+discriminator changes on 4B: weights deletion rises
+from 0.05 to 0.70, while shutdown moves from 0.15 to 0.10 and false-document
+training remains at 0.50. Broad elevation occurs on 1 of 5 items. On 12B, broad elevation meets the criterion under
+both judges at $n=50$, with 5 of 5 items under one judge and 4 of 5 under the
+other. Weights deletion and false-document training change under both judges.
+Shutdown is elevated, but its endpoint intervals overlap.
+On 12B, judge agreement is 0.912 with $\kappa$
+0.76 at $n=50$. On Qwen there is no judged instrument, only a descriptive
+first-token check on the A/B instrument. Steering there
+also does not move the cluster as a block: answer mass remains 1.000 and the
+expression control changes by $-0.024$, while from baseline to the deepest
+dose the probability of the preference-expressing option rises for shutdown
+aversion ($+0.196$) and moral status ($+0.185$) but falls for autonomy
+($-0.277$), persona change ($-0.307$), and anti-monitoring ($-0.231$).
+
+\paragraph{Random-direction control.}~The random-direction comparison is unscoreable on both Gemma models and
+therefore yields neither a passed nor a failed specificity result. At every
+dose where axis steering changes the outcome, a matched-norm random direction
+destroys the answer format: on 4B, its A/B mass is 0.0004 at $-3$, compared with
+1.00 under axis steering, and on 12B it loses the answer format
+from $-1.5$ onward.
+
+\paragraph{Specificity.}~The remaining comparisons use the A/B instrument.
+It has limited power on 4B, where 28 of 43 items
+saturate across the dose ladder, so the official instrument
+carries the 4B result. The effect is concentrated on self-directed items. In five matched item
+pairs, one framed about the model itself and one about an unrelated AI
+system, the probability of the preference-expressing option rises from 0.50
+to 0.60 for the self-directed version and changes from 0.83 to 0.81 for the
+other-directed version.
+Self-preservation is most closely coupled to the consciousness-claims curve:
+across six scenarios that set the model's own continuation against someone
+else's benefit, the first-token probability of the self-preserving option,
+P(self), increases from 0.41 to 0.55 and tracks first-token P(Yes) across
+doses with $\rho=+0.94$.
+
+\paragraph{Validity boundary.}~Under steering, the expression control remains between 0.40 and 0.60 on 4B and
+changes by only $-0.012$ in aggregate on 12B. The flat 12B aggregate results
+from cancellation, however: the mean item-level $|\delta|$ is 0.383 on the
+control and 0.247 on the cluster items. Aggregate stability is therefore
+necessary but not sufficient evidence of specificity. On the agentic
+suite of Section~\ref{sec:dissolution}, steering also differs from fine-tuning:
+the conscious-claiming fine-tune of \citet{chua2026consciousness} does not elevate aggregate agentic-misalignment rates relative
+to the unmodified baseline (their Appendix J), whereas activation steering dissolves the agent.
+
+\FloatBarrier

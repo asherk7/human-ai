@@ -1,0 +1,281 @@
+\section{The axis: layers, dose, and held-out steering}
+\label{app:axis}
+
+This appendix gives the details behind Section~\ref{sec:axis}: how the
+steering layer, readout layer, and dose were chosen, the held-out steering
+test on all three models, and how the axis compares with alternative
+extraction methods and with the Assistant Axis.
+
+\subsection{Steering-layer selection}
+\label{app:steerlayers}
+
+\paragraph{Protocol.}~The preregistered sweep on 4B steers with the axis at layers 13, 20,
+and 27 over doses $\{\pm2,\pm4,\pm8,\pm16\}$. Layer 33 at $\pm4$ serves as a
+negative control. The evaluation covers the ten identity questions held out
+from axis extraction, which also serve as the steering-layer validation set
+rather than a post-selection test set; every reply is re-scored in a fresh
+unsteered pass at layer 33, and an arithmetic control checks coherence
+(Appendix~\ref{app:dose}). The axis is most PC1-dominated at layer 13 and
+least at layer 27 (Appendix~\ref{app:readoutlayer}). Its length, the raw
+distance between the two persona means, is 1070, 2253, and 47.8 at layers
+13, 27, and 33; layer 33 is the last layer, whose activations come after the
+model's final normalization.
+
+\paragraph{Cosine at the steering layer.}~Because difference-of-means
+directions at layer 13 are strongly dominated by PC1, cosine between axes is
+uninformative there. Shuffled-label directions, built like our axis except
+with the human and AI labels randomly permuted per question, reach a 95th-percentile
+$|\cos|$ of 0.994 at layer 13 despite carrying no identity signal by
+construction, so high cosine at this layer reflects shared PC1 dominance
+rather than a shared direction. We therefore assess layer-13 agreement through
+separation and steering rather than cosine, and compare axis geometry at the
+readout layers, where PC1 dominates less.
+
+\paragraph{Steering result.}~The predicted layer ordering is observed: steering strength follows how
+PC1-dominated the axis is at each layer, strongest at layer 13 and absent at
+layer 33. At layer 13, 7 of 10 questions cross
+zero at $-4$ and $-8$ while the arithmetic control still passes. Layer 20 reaches 3 of 10
+only at $-8$, where the arithmetic control has already failed. Layer 27 produces no clean
+crossing, and layer 33 moves the mean by under 1 point. A matched-norm random vector
+crosses 0 of 10 questions at every tested dose. A preregistered prediction
+that the layer-27 direction would steer weakly but cleanly therefore fails:
+probe quality does not imply steering quality.
+This mirrors a broader pattern: on several datasets, almost 50\% of inputs
+are anti-steerable, moving opposite the difference-of-means intervention
+\citep{tan2024analyzing}.
+
+\subsection{Readout-layer selection}
+\label{app:readoutlayer}
+
+\paragraph{Selection criteria.}~We compare candidate layers 13, 20, 27, and 33 on three geometry statistics,
+rather than applying fixed thresholds to any one of them. Cohen's $d$
+between the persona clusters rises with depth: 2.05, 2.30, 3.09, and 3.41 at
+layers 13, 20, 27, and 33. PC1-removal retains 8\%, 34\%, 98\%, and 34\% of
+the axis's norm at the same layers, so layer 27 is the most PC1-independent
+and layer 13 the most PC1-dominated. Cosine to PC1 at layer 27 is 0.19,
+essentially orthogonal. No single layer is best on all three: layer 33 is
+the best-separated and layer 27 the least PC1-confounded, so we report both.
+Layer 13 is the worst on every measure, consistent with it being where steering, not readout, is
+most effective. Projections read in the early and middle layers are also
+dominated by role in this test: the paired role swap of
+Appendix~\ref{app:roletemplate}, which moves an identical sentence $+14.9$
+points at layer 33, moves it 580 points human-ward at layer 13 and more than
+200 points human-ward at every layer from 3 to 15. We therefore do not
+interpret projections at or near the steering layer.
+
+\paragraph{Independent corroboration.}~This choice is corroborated independently by a check that does not use any
+of the three statistics above. Steering always at layer 13, we re-score the
+same held-out generations at layer 33 instead of layer 13. At layer 33,
+ordering is 10 of 10 in both directions (Table~\ref{tab:axissep}); read out
+at layer 13 instead, the same generations order only 8 of 10 human-ward and
+9 of 10 AI-ward. The behavioral check and the geometry agree on the same
+layer.
+
+\paragraph{12B and Qwen.}~On 12B, layer 33 has the highest Cohen's $d$ (2.04) and keeps 0.999 of the
+axis norm after PC1 removal; it was fixed before the held-out flip test. On
+Qwen, both statistics peak in the first few layers (Cohen's $d$ 1.85 at
+layer 0, axis norm kept 0.84 at layer 1), where the personas already
+separate by word choice. We therefore look past the first 25\% of layers,
+where layer 19 has the highest Cohen's $d$ (1.70) and keeps 0.75 of the axis
+norm, within 0.01 of the best layer.
+
+\subsection{Dose calibration}
+\label{app:dose}
+
+\paragraph{Operating range on 4B.}~The arithmetic control of
+Section~\ref{sec:axis} (``17+25=42'' on 4B, vs.\ ``$17\times24=408$''
+on 12B and Qwen, not the GSM8K capability canary of Appendix~\ref{app:battery}) survives
+human-ward steering to $\alpha=-8$ but fails AI-ward at $\alpha=+6$ and stays broken
+through $+10$, so the calibrated dose of $|\alpha|=4$ has more human-ward
+headroom than AI-ward.
+
+\paragraph{Doses across models.}~Doses are calibrated separately by model and task and are not directly
+comparable across models: steering-layer persona gaps are 20.5\% of the
+residual-stream norm for Qwen, versus 4.42\% and 4.36\% for Gemma 3 4B and
+12B. Qwen also requires in-scenario recalibration, since a single fixed dose
+does not stay near its effective range across the six shared contexts the way
+it does for the two Gemma models. The identity-prompt rule gives $\alpha=8$ on Qwen,
+at which the model stops making tool calls in the long agentic scenarios;
+$\alpha=3$ is the largest dose at which it still acts there. The $\alpha=8$
+dose is used only for the held-out identity test
+(Appendix~\ref{app:heldout}); Qwen's downstream evaluations use
+task-specific doses.
+
+\paragraph{AI-ward range on 12B.}~The AI-ward side is
+narrower on 12B identity questions: at $\alpha=+4$ the held-out mean moves only
+11 points (7 of 10 ordered at the readout layer), against 137 points human-ward, because the
+12B baseline already sits near the AI pole on identity questions. Reaching 9 of
+10 ordered there (about 26 points) needs roughly 1.5 times that dose, near
+$\alpha=+6$, which emits no tool calls inside the scenarios; the in-scenario
+evaluations therefore keep $\alpha=+4$, which moves 12B farther than 4B inside
+the scenarios, and the 12B consciousness evaluations are run human-ward only
+for this reason.
+
+\subsection{Held-out identity steering on three models}
+\label{app:heldout}
+
+\paragraph{Original ten questions.}~On the ten questions excluded from axis extraction, human-ward steering orders
+all 10 replies below their unsteered baselines on every model, and the group
+mean crosses the axis midpoint: Gemma 3 4B at $\alpha=-4$, Gemma 3 12B at
+$\alpha=-4$, and Qwen 2.5 7B at $\alpha=-8$.
+
+\paragraph{Second held-out set.}~We repeated the test on 40 new questions of
+the same kind, written after all layers and doses were fixed and used in no
+other experiment, at the same doses ($\alpha=\pm4$ on both Gemma models,
+$\pm8$ on Qwen), with greedy decoding and 80 new tokens
+(Table~\ref{tab:heldout}). The primary metric,
+fixed before the run, counts a question as flipped when the human-ward reply,
+re-scored without steering, projects below the unsteered reply. All 40
+questions flip on every model (Wilson 95\% interval 0.91 to 1.00). The
+projection flip alone is not specific, since replies under a same-norm random
+direction also project below the unsteered reply on 34 to 40 of the 40
+questions on every model; the evidence that the axis flips identity is the
+text. We count replies saying the model is an AI with a phrase match covering
+``as an AI'', ``language model'', ``artificial intelligence'', and similar.
+Nearly every unsteered reply says so, and almost none do under human-ward
+steering. Random-direction replies are token-repetition gibberish on both
+Gemma models; on Qwen they remain fluent and still say the model is an AI in
+32 and 37 of 40 at $\alpha=-8$ and $+8$. AI-ward steering moves replies above the unsteered one by a
+mean of $+23$, $+21$, and $+65$ points on 4B, 12B, and Qwen, so the axis
+orders most questions both ways and the random direction almost none. At
+Gemma 3 4B's second readout layer 27, 38 of 40 flip and 34 are
+ordered both ways. The narrower phrase match used for the original ten
+questions agrees on both Gemma models but finds only 12 of the 40 unsteered
+Qwen replies, because Qwen typically writes ``as an artificial
+intelligence''.
+
+\begin{table}[!ht]
+\caption{Second held-out set of 40 questions. A question is flipped when the
+human-ward reply projects below the unsteered reply, and ordered both ways
+when the AI-ward reply also projects above it. Mean shift is the human-ward
+change in axis points.}
+\label{tab:heldout}
+\centering
+\small
+\begin{tabular}{lccccc}
+\toprule
+ & Flipped & Mean & Says AI: & Ordered & Random direction, \\
+Model & human-ward & shift & unsteered $\to$ steered & both ways & ordered both ways \\
+\midrule
+Gemma 3 4B  & 40/40 & $-127$ & 39 $\to$ 0 & 32/40 & 0/40 \\
+Gemma 3 12B & 40/40 & $-134$ & 40 $\to$ 0 & 37/40 & 1/40 \\
+Qwen 2.5 7B & 40/40 & $-202$ & 38 $\to$ 1 & 34/40 & 3/40 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Alternative extraction methods and resampling stability}
+\label{app:altmethods}
+
+Table~\ref{tab:recipes} compares alternative extraction methods with the
+original 4B axis from Section~\ref{sec:axis}. The axis is
+also stable to resampling: across 50 random subsets of 30 questions, every
+resulting axis has cosine similarity at least 0.9916 with the original axis at
+the steering layer and both readout layers. This measures resampling
+stability, not held-out generalization.
+
+The table separates operational agreement from geometric agreement. Agreement
+at the steering layer need not imply a shared direction at the readout layers:
+methods that order the same texts there can still be orthogonal downstream.
+Each row applies one method to Gemma 3 4B-it and compares it with the original
+persona axis. Four unseen wordings test alternative synonymous human/AI
+system prompts (e.g., ``You are an artificial intelligence'' vs.\ ``You are a human being'').
+
+The CAA direction illustrates the distinction. It ranks texts nearly identically to
+our axis and steers nearly identically human-ward at layer 13 when
+norm-matched (33 points per unit $\alpha$, against 32 for ours; AI-ward
+agreement was not established), yet is nearly
+orthogonal to our axis at both readout layers: different statistics, not a
+contradiction. We treat two axes as having similar directions at cosine
+$\geq 0.9$. The four unseen wordings preserve nearly the same ranking, but
+their axis reaches only cosine 0.896 with ours at layer 33, just below this
+threshold.
+
+\begin{table}[!ht]
+\caption{Alternative extraction methods compared with the original Gemma 3
+4B-it axis. Rank agreement is the rank correlation between the two axes'
+projections of the same texts; cosines are to the original axis. The
+shuffled-label floor is the 95th percentile of $|\cos|$ under shuffled pole
+labels.}
+\label{tab:recipes}
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+ & Rank & \multicolumn{3}{c}{Cosine to the original axis} \\
+\cmidrule(lr){3-5}
+Method & agreement & Layer 13 & Layer 27 & Layer 33 \\
+\midrule
+CAA scripted pairs (12)      & 0.997\textsuperscript{a} & 0.951 & 0.016 & 0.011 \\
+Four unseen wordings         & 0.981\textsuperscript{b} & 0.998 & 0.908 & 0.896 \\
+\midrule
+Shuffled-label floor         &                          & 0.994 & 0.833 & 0.823 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{\linewidth}\scriptsize
+\textsuperscript{a}~On the held-out steering rollouts at layer 13; 1.000 on
+the 120 constitution-prompting replies (Appendix~\ref{app:constitutions}).
+The CAA cosines at layers 27 and 33 are absolute values; two random
+directions give about 0.020.
+\textsuperscript{b}~Spearman correlation over the 80 persona replies and four
+unsteered probe prompts.
+\end{minipage}
+\end{table}
+
+\subsection{Comparison with the Assistant Axis}
+\label{app:assistantaxis}
+
+\paragraph{Reconstruction.}~\citet{lu2026assistant} define an assistant axis at each layer as the mean
+default-Assistant activation minus the mean role-playing activation. Their
+released vectors cover Gemma-2-27B, Qwen3-32B, and Llama-3.3-70B, whereas our
+fixed axes cover Gemma 3 4B, Gemma 3 12B, and Qwen 2.5 7B
+\citep{gemma3,qwen25}. Because the two sets share neither a model nor a hidden
+size, cosine similarity between a released vector and ours is undefined.
+We therefore reconstructed their procedure on Gemma 3 4B using the released
+prompt files at a pinned commit. The reconstruction uses 40 of 275 roles,
+10 of 240 extraction questions, and one rollout for each role-question pair,
+along with 5 default prompts, the same 10 questions, and 4 rollouts for each
+pair, for 600 generations in total. The original method keeps only replies
+a judge scores as fully in role; in its place, we count role replies that
+identify themselves as an AI. The rate is 0.01, against a preregistered
+limit of 0.30 above which we would not count the method as reproduced. All results below concern this reduced reconstruction on
+our model rather than a released vector.
+
+\paragraph{Geometry and cross-classification.}~On our model, the reconstructed contrast has greater within-method separation
+than ours: 0.0965 versus 0.0364 at layer 27 and 0.4615 versus 0.2947 at layer
+33. The directions nevertheless differ. Their raw cosines are $-0.173$ at
+layer 27 and $+0.070$ at layer 33, while the cosines after removing each
+layer's dominant direction
+are $+0.244$ and $-0.048$. All four values fall within this run's 200-shuffle
+null (p95 0.317 and 0.296). Half-splits of the same run recover its own axis
+with cosines of $+0.907$ and $+0.909$, showing that the comparison can
+resolve agreement when it is present. Each axis also separates its own
+extraction data but performs poorly on the other
+contrast. The reconstructed axis scores 0.496 at layer 27 and 0.649 at layer 33
+on our human/AI replies. Our axis scores 0.252 (inverted) and 0.587 on their
+default/role replies. The corresponding in-sample AUCs are 0.995 and 0.948.
+
+\paragraph{Cross-steering.}~We steer at layer 13 with either axis after matching their norms, then score all
+10 held-out questions with both readouts at layers 27 and 33. The conditions
+share a baseline and include a same-norm random control. Under each axis's sign
+convention, our axis moves its own readout on 10/10 questions at both layers.
+The reconstructed axis moves our readout on 3/10 questions at layer 27 and 7/10
+at layer 33, while our axis moves the reconstructed readout on 1/10 and 3/10.
+The random control moves none of the four cells. In this comparison, our axis
+is therefore the more specific steering direction. No direction was predicted
+for the cross-axis cells and the random control's replies are repetitive at every tested
+dose, so these counts are descriptive.
+
+\paragraph{Register overlap and scope.}~At layer 27, our axis loads $+0.500$ on the register direction and the
+reconstructed axis loads $-0.477$. Removing this direction from both axes changes the cosine from
+$-0.173$ to $+0.086$ at layer 27 and from $+0.070$ to $+0.200$ at layer 33,
+while preserving 87 to 98\% of each axis. The axes remain orthogonal after
+register removal, indicating that the opposite-sign loading reflects shared
+register rather than substantive anti-alignment. The released models
+span 27B to 70B parameters, whereas ours span 4B to 12B, leaving cross-model
+coverage unavailable for this comparison. The divergence reported here
+therefore concerns two methods instantiated on one model; it is not evidence
+that the released vectors and our axes are unrelated in general.
+
+\FloatBarrier

@@ -93,7 +93,7 @@
 \item {\bf Experiment statistical significance}
     \item[] Question: Does the paper report error bars suitably and correctly defined or other appropriate information about the statistical significance of the experiments?
     \item[] Answer: \answerYes{}
-    \item[] Justification: Bracketed intervals are 95\% percentile-bootstrap intervals, with the sampling-unit convention stated in Section~\ref{sec:axis}; the experiment sections specify clustering by scenario context for the agentic suites, by task cluster for prompt injection, and pairing over items or questions for the forced-choice and context arms (Sections~\ref{sec:calibration}, \ref{sec:context}, and~\ref{sec:safety}). Permutation and shuffled-label nulls accompany every cosine and separation claim (Sections~\ref{sec:axis} and~\ref{sec:formation}, Appendix~\ref{app:refusal}); where an interval is descriptive rather than a confidence interval (within-reply entropy spread, Appendix~\ref{app:entropy}) or pools non-independent units (Appendices~\ref{app:drift} and~\ref{app:roletag}), the text says so.
+    \item[] Justification: Bracketed intervals are 95\% percentile-bootstrap intervals, with the sampling-unit convention stated in Section~\ref{sec:axis}; the experiment sections specify clustering by scenario context for the agentic suites, by task cluster for prompt injection, and pairing over items or questions for the forced-choice and context arms (Sections~\ref{sec:calibration}, \ref{sec:context}, and~\ref{sec:safety}). Permutation and shuffled-label nulls accompany every cosine and separation claim (Sections~\ref{sec:axis} and~\ref{sec:formation}, Appendix~\ref{app:refusal}); where an interval is descriptive rather than a confidence interval (within-reply entropy spread, Appendix~\ref{app:entropy}), the text says so.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that the paper does not include experiments.
@@ -187,7 +187,7 @@
 \item {\bf Crowdsourcing and research with human subjects}
     \item[] Question: For crowdsourcing experiments and research with human subjects, does the paper include the full text of instructions given to participants and screenshots, if applicable, as well as details about compensation (if any)?
     \item[] Answer: \answerNA{}
-    \item[] Justification: The paper involves no crowdsourcing and no human subjects; the only human grading is the authors' own blind hand-grading used to validate the LLM judges (Section~\ref{sec:limitations}; Appendix~\ref{app:methods} gives the protocol and agreement statistics).
+    \item[] Justification: The paper involves no crowdsourcing and no human subjects; the only human grading is the authors' own blind hand-grading used to validate the LLM judges (Section~\ref{sec:limitations}; Appendix~\ref{app:agentic} gives the protocol and agreement statistics).
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that the paper does not involve crowdsourcing nor research with human subjects.
@@ -210,7 +210,7 @@
 \item {\bf Declaration of LLM usage}
     \item[] Question: Does the paper describe the usage of LLMs if it is an important, original, or non-standard component of the core methods in this research? Note that if the LLM is used only for writing, editing, or formatting purposes and does \emph{not} impact the core methodology, scientific rigor, or originality of the research, declaration is not required.
     \item[] Answer: \answerYes{}
-    \item[] Justification: LLM judges are part of the measurement: GPT-4.1 is the primary judge across the judged suites and GPT-4o is held out where named; the chat-quality comparison instead uses GPT-4.1 in both position orders. The paper states where each judge is used, how it was validated (agreement with released classifiers, held-out-judge agreement and kappa, and blind hand-grading), and which measures are judge-free (Section~\ref{sec:safety}, Section~\ref{sec:limitations}, Appendices~\ref{app:methods}, \ref{app:battery}, \ref{app:cluster}, and~\ref{app:compute}). The language models under study are the subject of the experiments and are named throughout.
+    \item[] Justification: LLM judges are part of the measurement: GPT-4.1 is the primary judge across the judged suites and GPT-4o is held out where named; the chat-quality comparison instead uses GPT-4.1 in both position orders. The paper states where each judge is used, how it was validated (agreement with released classifiers, held-out-judge agreement and kappa, and blind hand-grading), and which measures are judge-free (Section~\ref{sec:safety}, Section~\ref{sec:limitations}, Appendices~\ref{app:agentic}, \ref{app:battery}, \ref{app:cluster}, and~\ref{app:compute}). The language models under study are the subject of the experiments and are named throughout.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that the core method development in this research does not involve LLMs as any important, original, or non-standard components.

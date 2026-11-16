@@ -6,10 +6,10 @@ safetensors
 numpy
 pandas
 scipy
+scikit-learn
 matplotlib
 
 # Notebooks
 datasets
-scikit-learn
 openai  # GPT-4.1 / GPT-4o judges; needs OPENAI_API_KEY
 jlens @ git+https://github.com/anthropics/jacobian-lens  # notebooks/analysis/jacobian_lens*.ipynb only

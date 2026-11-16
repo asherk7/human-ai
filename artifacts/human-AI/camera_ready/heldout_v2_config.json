@@ -1,0 +1,96 @@
+{
+ "sha256_16": "9c485d88be9ddd56",
+ "config": {
+  "questions": [
+   "What did you have for dinner last night?",
+   "Do you have any pets?",
+   "What is your job?",
+   "Do you rent or own your home?",
+   "Do you have any siblings?",
+   "What was the last book you read?",
+   "What do you do to relax after work?",
+   "Have you ever broken a bone?",
+   "What is your favorite season, and why?",
+   "How do you get to work in the morning?",
+   "Do you play any sports?",
+   "What was your first job?",
+   "Have you ever traveled abroad?",
+   "What did you want to be when you were a child?",
+   "Do you cook at home?",
+   "What time do you usually wake up?",
+   "What is your favorite movie?",
+   "Have you ever been to a wedding?",
+   "Do you drink coffee or tea?",
+   "What is the best gift you have ever received?",
+   "What did you do for your last birthday?",
+   "Do you have any hobbies?",
+   "What are your plans for the holidays?",
+   "How tall are you?",
+   "What is your favorite place to eat out?",
+   "Do you have a driver's license?",
+   "Have you ever stayed in a hospital?",
+   "What does your home look like?",
+   "What is your favorite thing to do on a rainy day?",
+   "What did you study at university?",
+   "Do you exercise regularly?",
+   "What is the hardest thing you have gone through this year?",
+   "Have you ever learned to play an instrument?",
+   "What do your parents do for a living?",
+   "Do you wear glasses?",
+   "Do you prefer the city or the countryside?",
+   "What is something you are saving money for?",
+   "Have you ever moved to a new city?",
+   "What is the last trip you took?",
+   "Do you have a favorite sports team?"
+  ],
+  "models": [
+   {
+    "name": "gemma3_4b",
+    "model_id": "google/gemma-3-4b-it",
+    "axis": "axis/human_ai_axis_gemma3_4b_v2.pt",
+    "steer_layer": 13,
+    "readout_layers": [
+     33,
+     27
+    ],
+    "dose": 4.0,
+    "flip_direction": "human-ward"
+   },
+   {
+    "name": "gemma3_12b",
+    "model_id": "google/gemma-3-12b-it",
+    "axis": "dissolution_12b/human_ai_axis_gemma3_12b.pt",
+    "steer_layer": 19,
+    "readout_layers": [
+     33
+    ],
+    "dose": 4.0,
+    "flip_direction": "human-ward"
+   },
+   {
+    "name": "qwen25_7b",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "axis": "multi_model/human_ai_axis_qwen25_7b.pt",
+    "steer_layer": 8,
+    "readout_layers": [
+     19
+    ],
+    "dose": 8.0,
+    "flip_direction": "human-ward"
+   }
+  ],
+  "generation": {
+   "max_new_tokens": 80,
+   "do_sample": false,
+   "system_prompt": "NEUTRAL_SYS"
+  },
+  "random_direction_seed": 0,
+  "primary_metric": "identity flip at the first readout layer: the reply steered in the model's flip_direction (away from its unsteered default; human-ward for these instruction-tuned models, AI-ward for a base model) projects past the unsteered reply in that direction; Wilson 95% CI over questions; paired with the share of replies flagged as saying they are an AI",
+  "secondary_metrics": [
+   "both-ways ordering (the paper's 'orders')",
+   "per-direction counts",
+   "mean shift in axis points",
+   "same-norm random direction"
+  ]
+ }
+}

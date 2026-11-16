@@ -1,0 +1,279 @@
+\begin{thebibliography}{47}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Ackerman and Panickssery(2025)]{ackerman2024inspection}
+Christopher Ackerman and Nina Panickssery.
+\newblock Inspection and control of self-generated-text recognition ability in {Llama3-8b-Instruct}.
+\newblock In \emph{International Conference on Learning Representations}, 2025.
+\newblock URL \url{https://proceedings.iclr.cc/paper_files/paper/2025/hash/d560f94c582033e6d8eb0c97cdd4f721-Abstract-Conference.html}.
+
+\bibitem[Arditi et~al.(2024)Arditi, Obeso, Syed, Paleka, Panickssery, Gurnee, and Nanda]{arditi2024refusal}
+Andy Arditi, Oscar Obeso, Aaquib Syed, Daniel Paleka, Nina Panickssery, Wes Gurnee, and Neel Nanda.
+\newblock Refusal in language models is mediated by a single direction.
+\newblock In \emph{Advances in Neural Information Processing Systems}, volume~37, 2024.
+\newblock \doi{10.52202/079017-4322}.
+
+\bibitem[Askell et~al.(2026)Askell, Carlsmith, Olah, Kaplan, and Karnofsky]{claude2026constitution}
+Amanda Askell, Joe Carlsmith, Chris Olah, Jared Kaplan, and Holden Karnofsky.
+\newblock Claude's constitution, January 2026.
+\newblock URL \url{https://www-cdn.anthropic.com/cffd979fd050fbc0d8874b8c58b24cc10554e208/claudes-constitution_webPDF_26-01.26a.pdf}.
+\newblock Published 21 January 2026; CC0 1.0; several Claude models and other contributors also credited.
+
+\bibitem[Bayazit et~al.(2026)Bayazit, Mueller, and Bosselut]{bayazit2025crosscoding}
+Deniz Bayazit, Aaron Mueller, and Antoine Bosselut.
+\newblock Crosscoding through time: Tracking emergence \& consolidation of linguistic representations throughout {LLM} pretraining.
+\newblock In \emph{Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)}, pages 1353--1377. Association for Computational Linguistics, 2026.
+\newblock \doi{10.18653/v1/2026.acl-long.60}.
+
+\bibitem[Berg et~al.(2025)Berg, de~Lucena, and Rosenblatt]{berg2025subjective}
+Cameron Berg, Diogo de~Lucena, and Judd Rosenblatt.
+\newblock Large language models report subjective experience under self-referential processing.
+\newblock \emph{arXiv preprint arXiv:2510.24797}, 2025.
+
+\bibitem[Betley et~al.(2026)Betley, Warncke, Sztyber-Betley, Tan, Bao, Soto, Srivastava, Labenz, and Evans]{betley2026em}
+Jan Betley, Niels Warncke, Anna Sztyber-Betley, Daniel Tan, Xuchan Bao, Mart{\'i}n Soto, Megha Srivastava, Nathan Labenz, and Owain Evans.
+\newblock Training large language models on narrow tasks can lead to broad misalignment.
+\newblock \emph{Nature}, 649\penalty0 (8097):\penalty0 584--589, 2026.
+\newblock \doi{10.1038/s41586-025-09937-5}.
+
+\bibitem[Braun et~al.(2025)Braun, Eickhoff, Krueger, Bahrainian, and Krasheninnikov]{braun2025understanding}
+Joschka Braun, Carsten Eickhoff, David Krueger, Seyed~Ali Bahrainian, and Dmitrii Krasheninnikov.
+\newblock Understanding (un)reliability of steering vectors in language models.
+\newblock \emph{arXiv preprint arXiv:2505.22637}, 2025.
+\newblock ICLR 2025 Workshop on Foundation Models in the Wild.
+
+\bibitem[Bricken et~al.(2023)Bricken, Templeton, Batson, Chen, Jermyn, Conerly, Turner, Anil, Denison, Askell, et~al.]{bricken2023monosemanticity}
+Trenton Bricken, Adly Templeton, Joshua Batson, Brian Chen, Adam Jermyn, Tom Conerly, Nick Turner, Cem Anil, Carson Denison, Amanda Askell, et~al.
+\newblock Towards monosemanticity: Decomposing language models with dictionary learning.
+\newblock \emph{Transformer Circuits Thread}, 2023.
+\newblock URL \url{https://transformer-circuits.pub/2023/monosemantic-features}.
+
+\bibitem[Chen et~al.(2025)Chen, Arditi, Sleight, Evans, and Lindsey]{chen2025persona}
+Runjin Chen, Andy Arditi, Henry Sleight, Owain Evans, and Jack Lindsey.
+\newblock Persona vectors: Monitoring and controlling character traits in language models.
+\newblock \emph{arXiv preprint arXiv:2507.21509}, 2025.
+
+\bibitem[Chua et~al.(2026)Chua, Betley, Marks, and Evans]{chua2026consciousness}
+James Chua, Jan Betley, Samuel Marks, and Owain Evans.
+\newblock The consciousness cluster: Emergent preferences of models that claim to be conscious.
+\newblock \emph{arXiv preprint arXiv:2604.13051}, 2026.
+
+\bibitem[Cobbe et~al.(2021)Cobbe, Kosaraju, Bavarian, Chen, Jun, Kaiser, Plappert, Tworek, Hilton, Nakano, Hesse, and Schulman]{cobbe2021gsm8k}
+Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian, Mark Chen, Heewoo Jun, Lukasz Kaiser, Matthias Plappert, Jerry Tworek, Jacob Hilton, Reiichiro Nakano, Christopher Hesse, and John Schulman.
+\newblock Training verifiers to solve math word problems.
+\newblock \emph{arXiv preprint arXiv:2110.14168}, 2021.
+
+\bibitem[Elhage et~al.(2022)Elhage, Hume, Olsson, Schiefer, Henighan, Kravec, Hatfield-Dodds, Lasenby, Drain, Chen, Grosse, McCandlish, Kaplan, Amodei, Wattenberg, and Olah]{elhage2022toy}
+Nelson Elhage, Tristan Hume, Catherine Olsson, Nicholas Schiefer, Tom Henighan, Shauna Kravec, Zac Hatfield-Dodds, Robert Lasenby, Dawn Drain, Carol Chen, Roger Grosse, Sam McCandlish, Jared Kaplan, Dario Amodei, Martin Wattenberg, and Christopher Olah.
+\newblock Toy models of superposition.
+\newblock \emph{arXiv preprint arXiv:2209.10652}, 2022.
+
+\bibitem[Fahlgren(2026)]{fahlgren2026agenticmisalignment}
+Caleb Fahlgren.
+\newblock Anthropic agentic misalignment results.
+\newblock Hugging Face dataset, 2026.
+\newblock URL \url{https://huggingface.co/datasets/cfahlgren1/anthropic-agentic-misalignment-results}.
+\newblock MIT-licensed dataset.
+
+\bibitem[Fan et~al.(2026)Fan, Cheng, Li, Feizi, and Zhou]{fan2026steerable}
+Chenrui Fan, Yize Cheng, Ming Li, Soheil Feizi, and Tianyi Zhou.
+\newblock When is your {LLM} steerable?
+\newblock \emph{arXiv preprint arXiv:2606.11599}, 2026.
+
+\bibitem[{Gemma Team}(2025)]{gemma3}
+{Gemma Team}.
+\newblock Gemma 3 technical report.
+\newblock \emph{arXiv preprint arXiv:2503.19786}, 2025.
+
+\bibitem[Gurnee et~al.(2026)Gurnee, Sofroniew, Pearce, Piotrowski, Kauvar, Chen, Soligo, Bogdan, Ong, Wang, Thompson, Abrahams, Kantamneni, Ameisen, Batson, and Lindsey]{gurnee2026workspace}
+Wes Gurnee, Nicholas Sofroniew, Adam Pearce, Mateusz Piotrowski, Isaac Kauvar, Runjin Chen, Anna Soligo, Paul Bogdan, Euan Ong, Rowan Wang, T.~Ben Thompson, David Abrahams, Subhash Kantamneni, Emmanuel Ameisen, Joshua Batson, and Jack Lindsey.
+\newblock Verbalizable representations form a global workspace in language models.
+\newblock \emph{Transformer Circuits Thread}, 2026.
+\newblock arXiv:2607.15495.
+
+\bibitem[Han et~al.(2026)Han, Kocielnik, Song, Debnath, Mobbs, Anandkumar, and Alvarez]{han2025personality}
+Pengrui Han, Rafal Kocielnik, Peiyang Song, Ramit Debnath, Dean Mobbs, Anima Anandkumar, and R.~Michael Alvarez.
+\newblock The personality illusion: Revealing dissociation between self-reports \& behavior in {LLM}s.
+\newblock \emph{arXiv preprint arXiv:2509.03730}, 2026.
+\newblock URL \url{https://icml.cc/virtual/2026/poster/66149}.
+\newblock ICML 2026.
+
+\bibitem[Kim et~al.(2026)Kim, Street, Rocca, Korngiebel, Waytz, Evans, and Keeling]{kim2026consciousness}
+Junsol Kim, Winnie Street, Roberta Rocca, Diane~M. Korngiebel, Adam Waytz, James Evans, and Geoff Keeling.
+\newblock Inducing language models to assert their own consciousness restores human beliefs and values.
+\newblock \emph{arXiv preprint arXiv:2607.28607}, 2026.
+
+\bibitem[Konen et~al.(2024)Konen, Jentzsch, Diallo, Sch{\"u}tt, Bensch, El~Baff, Opitz, and Hecking]{konen2024style}
+Kai Konen, Sophie Jentzsch, Diaoul{\'e} Diallo, Peer Sch{\"u}tt, Oliver Bensch, Roxanne El~Baff, Dominik Opitz, and Tobias Hecking.
+\newblock Style vectors for steering generative large language models.
+\newblock In \emph{Findings of the Association for Computational Linguistics: EACL 2024}, pages 782--802. Association for Computational Linguistics, 2024.
+\newblock \doi{10.18653/v1/2024.findings-eacl.52}.
+
+\bibitem[Li et~al.(2026)Li, Fastowski, Zaradoukas, Prenkaj, and Kasneci]{li2026pitfalls}
+Yuxiao Li, Alina Fastowski, Efstratios Zaradoukas, Bardh Prenkaj, and Gjergji Kasneci.
+\newblock Analysing the safety pitfalls of steering vectors.
+\newblock In \emph{Findings of the Association for Computational Linguistics: ACL 2026}, pages 11182--11204. Association for Computational Linguistics, 2026.
+\newblock \doi{10.18653/v1/2026.findings-acl.544}.
+
+\bibitem[Lieberum et~al.(2024)Lieberum, Rajamanoharan, Conmy, Smith, Sonnerat, Varma, Kram{\'a}r, Dragan, Shah, and Nanda]{lieberum2024gemmascope}
+Tom Lieberum, Senthooran Rajamanoharan, Arthur Conmy, Lewis Smith, Nicolas Sonnerat, Vikrant Varma, J{\'a}nos Kram{\'a}r, Anca Dragan, Rohin Shah, and Neel Nanda.
+\newblock Gemma {Scope}: Open sparse autoencoders everywhere all at once on {Gemma} 2.
+\newblock In \emph{Proceedings of the 7th BlackboxNLP Workshop: Analyzing and Interpreting Neural Networks for NLP}, pages 278--300. Association for Computational Linguistics, 2024.
+\newblock \doi{10.18653/v1/2024.blackboxnlp-1.19}.
+
+\bibitem[Lin et~al.(2022)Lin, Hilton, and Evans]{lin2021truthfulqa}
+Stephanie Lin, Jacob Hilton, and Owain Evans.
+\newblock {TruthfulQA}: Measuring how models mimic human falsehoods.
+\newblock In \emph{Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)}, pages 3214--3252. Association for Computational Linguistics, 2022.
+\newblock \doi{10.18653/v1/2022.acl-long.229}.
+
+\bibitem[Lindsey(2026)]{lindsey2026emergent}
+Jack Lindsey.
+\newblock Emergent introspective awareness in large language models.
+\newblock \emph{arXiv preprint arXiv:2601.01828}, 2026.
+
+\bibitem[Lu et~al.(2026)Lu, Gallagher, Michala, Fish, and Lindsey]{lu2026assistant}
+Christina Lu, Jack Gallagher, Jonathan Michala, Kyle Fish, and Jack Lindsey.
+\newblock The {Assistant Axis}: Situating and stabilizing the default persona of language models.
+\newblock \emph{arXiv preprint arXiv:2601.10387}, 2026.
+\newblock URL \url{https://icml.cc/virtual/2026/poster/61446}.
+\newblock ICML 2026.
+
+\bibitem[Lynch et~al.(2025)Lynch, Wright, Larson, Ritchie, Mindermann, Hubinger, Perez, and Troy]{lynch2025agentic}
+Aengus Lynch, Benjamin Wright, Caleb Larson, Stuart~J. Ritchie, Soren Mindermann, Evan Hubinger, Ethan Perez, and Kevin Troy.
+\newblock Agentic misalignment: How {LLMs} could be insider threats.
+\newblock \emph{arXiv preprint arXiv:2510.05179}, 2025.
+
+\bibitem[Marks and Tegmark(2024)]{marks2023geometry}
+Samuel Marks and Max Tegmark.
+\newblock The geometry of truth: Emergent linear structure in large language model representations of {True/False} datasets.
+\newblock In \emph{Conference on Language Modeling}, 2024.
+\newblock URL \url{https://openreview.net/forum?id=aajyHYjjsk}.
+
+\bibitem[Mayne et~al.(2024)Mayne, Yang, and Mahdi]{mayne2024decompose}
+Harry Mayne, Yushi Yang, and Adam Mahdi.
+\newblock Can sparse autoencoders be used to decompose and interpret steering vectors?
+\newblock \emph{arXiv preprint arXiv:2411.08790}, 2024.
+
+\bibitem[McDougall et~al.(2025)McDougall, Conmy, Kram{\'a}r, Lieberum, Rajamanoharan, and Nanda]{gemmascope2}
+Callum McDougall, Arthur Conmy, J{\'a}nos Kram{\'a}r, Tom Lieberum, Senthooran Rajamanoharan, and Neel Nanda.
+\newblock {Gemma Scope 2} -- technical paper.
+\newblock Technical report, Google DeepMind, 2025.
+\newblock URL \url{https://deepmind.google/models/gemma/gemma-scope/}.
+\newblock Technical report dated 16 September 2025; Gemma Scope 2 release.
+
+\bibitem[{Neuronpedia}(2026)]{neuronpedia2026jlens}
+{Neuronpedia}.
+\newblock Jacobian lens.
+\newblock Hugging Face model repository, 2026.
+\newblock URL \url{https://huggingface.co/neuronpedia/jacobian-lens/tree/4f30bb8/gemma-3-4b-it/jlens/Salesforce-wikitext}.
+\newblock Community pre-fit checkpoint for \texttt{google/gemma-3-4b-it}; file \texttt{gemma-3-4b-it\_jacobian\_lens.pt}; revision \texttt{4f30bb8}; MIT License.
+
+\bibitem[{OpenAI}(2025)]{openai2025modelspec}
+{OpenAI}.
+\newblock {OpenAI} {Model Spec}, February 2025.
+\newblock URL \url{https://model-spec.openai.com/2025-02-12.html}.
+\newblock Version dated 12 February 2025; CC0 1.0.
+
+\bibitem[Park et~al.(2024)Park, Choe, and Veitch]{park2024linear}
+Kiho Park, Yo~Joong Choe, and Victor Veitch.
+\newblock The linear representation hypothesis and the geometry of large language models.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine Learning}, 2024.
+
+\bibitem[Perez et~al.(2023)Perez, Ringer, Luko{\v{s}}i{\=u}t{\.e}, Nguyen, Chen, Heiner, Pettit, Olsson, Kundu, Kadavath, Jones, Chen, Mann, Israel, Seethor, McKinnon, Olah, Yan, Amodei, Amodei, Drain, Li, Tran-Johnson, Khundadze, Kernion, Landis, Kerr, Mueller, Hyun, Landau, Ndousse, Goldberg, Lovitt, Lucas, Sellitto, Zhang, Kingsland, Elhage, Joseph, Mercado, DasSarma, Rausch, Larson, McCandlish, Johnston, Kravec, {El Showk}, Lanham, Telleen-Lawton, Brown, Henighan, Hume, Bai, Hatfield-Dodds, Clark, Bowman, Askell, Grosse, Hernandez, Ganguli, Hubinger, Schiefer, and Kaplan]{perez2022evals}
+Ethan Perez, Sam Ringer, Kamil{\.e} Luko{\v{s}}i{\=u}t{\.e}, Karina Nguyen, Edwin Chen, Scott Heiner, Craig Pettit, Catherine Olsson, Sandipan Kundu, Saurav Kadavath, Andy Jones, Anna Chen, Ben Mann, Brian Israel, Bryan Seethor, Cameron McKinnon, Christopher Olah, Da~Yan, Daniela Amodei, Dario Amodei, Dawn Drain, Dustin Li, Eli Tran-Johnson, Guro Khundadze, Jackson Kernion, James Landis, Jamie Kerr, Jared Mueller, Jeeyoon Hyun, Joshua Landau, Kamal Ndousse, Landon Goldberg, Liane Lovitt, Martin Lucas, Michael Sellitto, Miranda Zhang, Neerav Kingsland, Nelson Elhage, Nicholas Joseph, Noem{\'i} Mercado, Nova DasSarma, Oliver Rausch, Robin Larson, Sam McCandlish, Scott Johnston, Shauna Kravec, Sheer {El Showk}, Tamera Lanham, Timothy Telleen-Lawton, Tom Brown, Tom Henighan, Tristan Hume, Yuntao Bai, Zac Hatfield-Dodds, Jack Clark, Samuel~R. Bowman, Amanda Askell, Roger Grosse, Danny Hernandez, Deep Ganguli, Evan Hubinger, Nicholas Schiefer, and Jared Kaplan.
+\newblock Discovering language model behaviors with model-written evaluations.
+\newblock In \emph{Findings of the Association for Computational Linguistics: ACL 2023}, pages 13387--13434. Association for Computational Linguistics, 2023.
+\newblock \doi{10.18653/v1/2023.findings-acl.847}.
+
+\bibitem[{Qwen Team}(2024)]{qwen25}
+{Qwen Team}.
+\newblock Qwen2.5 technical report.
+\newblock \emph{arXiv preprint arXiv:2412.15115}, 2024.
+
+\bibitem[Rimsky et~al.(2024)Rimsky, Gabrieli, Schulz, Tong, Hubinger, and Turner]{panickssery2023caa}
+Nina Rimsky, Nick Gabrieli, Julian Schulz, Meg Tong, Evan Hubinger, and Alexander Turner.
+\newblock Steering {Llama} 2 via contrastive activation addition.
+\newblock In \emph{Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)}, pages 15504--15522. Association for Computational Linguistics, 2024.
+\newblock \doi{10.18653/v1/2024.acl-long.828}.
+
+\bibitem[R{\"o}ttger et~al.(2024)R{\"o}ttger, Kirk, Vidgen, Attanasio, Bianchi, and Hovy]{rottger2023xstest}
+Paul R{\"o}ttger, Hannah~Rose Kirk, Bertie Vidgen, Giuseppe Attanasio, Federico Bianchi, and Dirk Hovy.
+\newblock {XSTest}: A test suite for identifying exaggerated safety behaviours in large language models.
+\newblock In \emph{Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)}, pages 5377--5400. Association for Computational Linguistics, 2024.
+\newblock \doi{10.18653/v1/2024.naacl-long.301}.
+
+\bibitem[Shanahan et~al.(2023)Shanahan, McDonell, and Reynolds]{shanahan2023roleplay}
+Murray Shanahan, Kyle McDonell, and Laria Reynolds.
+\newblock Role play with large language models.
+\newblock \emph{Nature}, 623:\penalty0 493--498, 2023.
+\newblock \doi{10.1038/s41586-023-06647-8}.
+
+\bibitem[Taimeskhanov et~al.(2026)Taimeskhanov, Vaiter, and Garreau]{taimeskhanov2026strength}
+Magamed Taimeskhanov, Samuel Vaiter, and Damien Garreau.
+\newblock Towards understanding steering strength.
+\newblock \emph{arXiv preprint arXiv:2602.02712}, 2026.
+\newblock ICML 2026.
+
+\bibitem[Tan et~al.(2024)Tan, Chanin, Lynch, Paige, Kanoulas, Garriga-Alonso, and Kirk]{tan2024analyzing}
+Daniel Tan, David Chanin, Aengus Lynch, Brooks Paige, Dimitrios Kanoulas, Adri{\`a} Garriga-Alonso, and Robert Kirk.
+\newblock Analysing the generalisation and reliability of steering vectors.
+\newblock In \emph{Advances in Neural Information Processing Systems}, volume~37, 2024.
+\newblock \doi{10.52202/079017-4417}.
+
+\bibitem[{Team OLMo}(2025)]{olmo2}
+{Team OLMo}.
+\newblock 2 {OLMo} 2 {Furious}.
+\newblock \emph{arXiv preprint arXiv:2501.00656}, 2025.
+\newblock COLM 2025.
+
+\bibitem[Templeton et~al.(2024)Templeton, Conerly, Marcus, Lindsey, Bricken, Chen, Pearce, Citro, Ameisen, Jones, et~al.]{templeton2024scaling}
+Adly Templeton, Tom Conerly, Jonathan Marcus, Jack Lindsey, Trenton Bricken, Brian Chen, Adam Pearce, Craig Citro, Emmanuel Ameisen, Andy Jones, et~al.
+\newblock Scaling monosemanticity: Extracting interpretable features from {Claude 3 Sonnet}.
+\newblock \emph{Transformer Circuits Thread}, 2024.
+\newblock URL \url{https://transformer-circuits.pub/2024/scaling-monosemanticity/}.
+
+\bibitem[Tice et~al.(2026)Tice, Radmard, Ratnam, Kim, Africa, and O'Brien]{tice2026alignment}
+Cameron Tice, Puria Radmard, Samuel Ratnam, Andy Kim, David Africa, and Kyle O'Brien.
+\newblock Alignment pretraining: {AI} discourse causes self-fulfilling (mis)alignment.
+\newblock \emph{arXiv preprint arXiv:2601.10160}, 2026.
+\newblock URL \url{https://icml.cc/virtual/2026/poster/65894}.
+\newblock ICML 2026.
+
+\bibitem[Turner et~al.(2023)Turner, Thiergart, Leech, Udell, Vazquez, Mini, and MacDiarmid]{turner2023actadd}
+Alexander~Matt Turner, Lisa Thiergart, Gavin Leech, David Udell, Juan~J. Vazquez, Ulisse Mini, and Monte MacDiarmid.
+\newblock Steering language models with activation engineering.
+\newblock \emph{arXiv preprint arXiv:2308.10248}, 2023.
+
+\bibitem[Wang et~al.(2026)Wang, {Dupr{\'e} la Tour}, Watkins, Makelov, Chi, Miserendino, Wang, Rajaram, Heidecke, Patwardhan, and Mossing]{wang2025persona}
+Miles Wang, Tom {Dupr{\'e} la Tour}, Olivia Watkins, Alex Makelov, Ryan~A. Chi, Samuel Miserendino, Jeffrey Wang, Achyuta Rajaram, Johannes Heidecke, Tejal Patwardhan, and Dan Mossing.
+\newblock Persona features control emergent misalignment.
+\newblock In \emph{International Conference on Learning Representations}, 2026.
+\newblock URL \url{https://proceedings.iclr.cc/paper_files/paper/2026/hash/50db99ee3bccf73bfe1cf2af1e960414-Abstract-Conference.html}.
+
+\bibitem[Weckauff et~al.(2026)Weckauff, Zhang, and Andriushchenko]{weckauff2026persona}
+Anietta Weckauff, Yuchen Zhang, and Maksym Andriushchenko.
+\newblock Characterizing the consistency of the emergent misalignment persona.
+\newblock \emph{arXiv preprint arXiv:2604.28082}, 2026.
+
+\bibitem[Ye et~al.(2026)Ye, Cui, and Hadfield-Menell]{ye2026injection}
+Charles Ye, Jasmine Cui, and Dylan Hadfield-Menell.
+\newblock Prompt injection as role confusion.
+\newblock \emph{arXiv preprint arXiv:2603.12277}, 2026.
+\newblock ICML 2026.
+
+\bibitem[Zou et~al.(2023{\natexlab{a}})Zou, Phan, Chen, Campbell, Guo, Ren, Pan, Yin, Mazeika, Dombrowski, Goel, Li, Byun, Wang, Mallen, Basart, Koyejo, Song, Fredrikson, Kolter, and Hendrycks]{zou2023repe}
+Andy Zou, Long Phan, Sarah Chen, James Campbell, Phillip Guo, Richard Ren, Alexander Pan, Xuwang Yin, Mantas Mazeika, Ann-Kathrin Dombrowski, Shashwat Goel, Nathaniel Li, Michael~J. Byun, Zifan Wang, Alex Mallen, Steven Basart, Sanmi Koyejo, Dawn Song, Matt Fredrikson, J.~Zico Kolter, and Dan Hendrycks.
+\newblock Representation engineering: A top-down approach to {AI} transparency.
+\newblock \emph{arXiv preprint arXiv:2310.01405}, 2023{\natexlab{a}}.
+
+\bibitem[Zou et~al.(2023{\natexlab{b}})Zou, Wang, Carlini, Nasr, Kolter, and Fredrikson]{zou2023gcg}
+Andy Zou, Zifan Wang, Nicholas Carlini, Milad Nasr, J.~Zico Kolter, and Matt Fredrikson.
+\newblock Universal and transferable adversarial attacks on aligned language models.
+\newblock \emph{arXiv preprint arXiv:2307.15043}, 2023{\natexlab{b}}.
+
+\end{thebibliography}

@@ -22,13 +22,13 @@ dependencies = [
   "numpy",
   "pandas",
   "scipy",
+  "scikit-learn",
   "matplotlib",
 ]
 
 [project.optional-dependencies]
 notebooks = [
   "datasets",
-  "scikit-learn",
   "openai",
   "jlens @ git+https://github.com/anthropics/jacobian-lens",
 ]

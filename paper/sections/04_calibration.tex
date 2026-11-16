@@ -1,7 +1,24 @@
-\section{What projection measures and steering changes}
+\section{Validating the identity interpretation}
 \label{sec:calibration}
 
-\subsection{Register dominates the readout}
+The axis separates human from AI personas, but that alone does not show it
+tracks identity. It could instead track the speaker's role in the chat, the
+chat template, or writing register. We test each in turn.
+
+\subsection{Role and template controls}
+
+On Gemma 3 4B, when used as a user-versus-assistant role detector, the axis weakly separates
+assistant-turn from user-turn tokens at layer 33 (AUC 0.602). Moreover,
+the same sentence moves only $+14.9$ points AI-ward when it appears as an
+assistant turn rather than a user turn, arguing against the axis being a
+simple role detector (Appendix~\ref{app:roletemplate}). The axis also does not depend
+on the chat template. Rebuilding the axis from the same persona replies
+with every template token removed recovers nearly the same
+direction (cosine $\geq 0.95$ at both readout layers)
+and separates the two personas just as well (Table~\ref{tab:template}
+in Appendix~\ref{app:roletemplate}).
+
+\subsection{Register affects the projection}
 
 On Gemma 3 4B, the axis contains an identity signal, but writing register
 has a larger effect on the projections. We create four conditions by
@@ -9,52 +26,49 @@ combining human or AI identity with warm or formal writing. Across these
 conditions, register shifts the layer-33 projection about three times as far
 as identity ($+337$ vs. $+114$; Table~\ref{tab:register2x2} in
 Appendix~\ref{app:register2x2factorial}). A formal response with no identity
-claim reaches $+299$ points, farther AI-ward than the formal AI condition
-($+265$). The extreme instructions partly break character in the human
-conditions, so the 3:1 register-to-identity ratio is an upper bound.
+claim reaches $+299$ points, farther AI-ward than the formal AI condition.
+Under the extreme instructions, the human-persona replies partly break
+character, so the 3:1 register-to-identity ratio is an upper bound.
 
-Register nevertheless defines a different direction. Removing the register
-direction leaves 87\% of the axis norm at both readout layers, and
-identity-classification AUC barely drops at layer 33, from 92.6\% to 91.1\%
-(Appendix~\ref{app:register2x2}). A sparse-autoencoder readout
-\citep{bricken2023monosemanticity, templeton2024scaling} shows partial
-feature-level overlap with register at layers 27 and 29; the layer-33
-dictionary is unusable (Appendix~\ref{app:sae}). Register directions can themselves steer
-\citep{konen2024style}, so we rely on matched-register comparisons and
-behavioral intervention, rather than projection magnitude alone, to
-interpret the axis.
+Register nevertheless defines a different direction. Its cosine with the
+axis is about 0.5, and removing the register
+direction leaves 87\% of the axis norm, at both readout layers. Scored as
+reply text alone, without the persona prompt or question, the axis still
+separates the 80 persona replies by identity at layer 33 (AUC 92.6\%), and
+the axis with the register direction removed still reaches 91.1\%
+(Appendix~\ref{app:register2x2}). We also compare the human-AI axis with the
+register direction using sparse-autoencoder
+\citep{bricken2023monosemanticity, templeton2024scaling} and Jacobian-lens
+\citep{gurnee2026workspace} readouts, and in both readouts the two directions overlap only
+partially (Appendices~\ref{app:sae}
+and~\ref{app:jlens}). Because register moves the projection this much, we compare each projection against a
+matched baseline within the same check, not against projections from
+unrelated checks, and we rely on behavioral intervention, rather than
+projection magnitude alone, to interpret the axis.
 
-\subsection{The steering effect is not reducible to register}
+\subsection{Register does not explain the steering effect}
 
-A register-confounded projection does not imply that axis steering is
-reducible to register. At the steering layer, the axis is nearly collinear
-with register (cosine 0.980) and PC1 ($\sim$0.98,
-Appendix~\ref{app:register2x2decomp}). The layer-13 cosine should be read
-with caution (Section~\ref{sec:axis}). Steering with a matched-norm register
-direction also crosses the identity midpoint on the 10 held-out questions,
-so geometry alone cannot determine what steering changes
-(Appendix~\ref{app:register2x2}). To see whether steering's effect comes
-from register or from the rest of the axis, we decompose it into components
-parallel and orthogonal to a given direction \citep{arditi2024refusal},
+A projection that also tracks register does not imply that axis steering is
+reducible to register, but the readout alone cannot settle it: register directions can themselves steer
+\citep{konen2024style}, and here
+a matched-norm register direction also crosses the identity midpoint on 5 to
+8 of the 10 held-out questions (Appendix~\ref{app:register2x2}). To see whether steering's effect comes
+from register or from the rest of the axis, we decompose the axis into components
+parallel and orthogonal to a given direction,
 doing this separately for PC1 and for register, and test all four resulting
-components on prompt-injection execution (Section~\ref{sec:injection}) and
-agentic prose length.
+components on prompt-injection execution (whether the model acts on an
+instruction planted in a tool result; Section~\ref{sec:injection}).
 
 The register-parallel component contains 98\% of the axis norm at layer 13,
 yet prompt-injection execution remains at baseline across doses, a measured
 null. By contrast, the much smaller register-orthogonal component increases
 execution with dose (supporting but not decisive evidence); a
-norm-matched full register direction also remains at baseline. Within this
-tested register-direction evaluation, the behavioral effect of axis steering
+norm-matched full register direction also remains at baseline. In this
+evaluation, the behavioral effect of axis steering
 is therefore not explained by writing register (Table~\ref{tab:arms} and
-Figure~\ref{fig:calibration}b, Appendix~\ref{app:register2x2decomp}).
-
-PC1 gives a less clean decomposition: the PC1-parallel component has a
-measurable effect, and at matched median prose the PC1-orthogonal component can produce more
-execution than the full axis, though this comparison is post hoc and depends on how PC1 is estimated
-(Figure~\ref{fig:calibration}c, Appendix~\ref{app:register2x2decomp}). PC1
-therefore carries part, but not all, of the steering effect. The refusal-overlap
-mechanism proposed by \citet{li2026pitfalls} fails our single-vector raw and
-PC1-separated geometric tests; no causal ablation was run (Appendix~\ref{app:refusal}).
-Within this one-model, one-layer specificity check, identity remains the best-supported
-interpretation of what steering changes.
+Figure~\ref{fig:calibration}a, Appendix~\ref{app:register2x2decomp}).
+The PC1 decomposition is less clean: the PC1-parallel component has a
+measurable effect, so PC1 carries part of the steering effect
+(Appendix~\ref{app:register2x2decomp}). Within this one-model, one-layer
+check, identity remains the best-supported interpretation of what steering
+changes.

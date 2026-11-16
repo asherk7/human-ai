@@ -1,47 +1,43 @@
 \section{Related work}
 \label{sec:related}
 
+Language models are widely hypothesized to represent concepts as linear
+directions in activation space \citep{elhage2022toy, park2024linear}.
 Activation addition \citep{turner2023actadd}, contrastive activation addition
-(CAA) \citep{panickssery2023caa}, and persona vectors \citep{chen2025persona} use activation-space directions
-\citep{zou2023repe} to steer traits such as sycophancy or evil.
-\citet{ackerman2024inspection} steer self-authorship, a model's recognition of
-its own generated text. Our axis instead separates first-person human and AI
-identity claims, and we quantify how much of its raw signal reflects writing
-register rather than identity (Sections~\ref{sec:axis}
-and~\ref{sec:calibration}). How well a direction separates activations does
-not guarantee it steers effectively
+(CAA) \citep{panickssery2023caa}, representation engineering
+\citep{zou2023repe}, and persona vectors \citep{chen2025persona} use such
+directions to steer traits such as sycophancy or evil. A direction that
+separates activations well does not necessarily steer well
 \citep{braun2025understanding, fan2026steerable}, which is why we select our
 readout and steering layers separately.
 
+Two directions are closest to ours. \citet{ackerman2024inspection} steer
+self-authorship, a model's recognition of its own generated text, and find
+their direction only in an instruction-tuned model, not the base.
 Concurrently, \citet{lu2026assistant} identify an ``Assistant Axis'' as the
-leading principal component of persona space, contrasting a default
-assistant with role-play archetypes rather than human and AI identity.
-They show it is present in pretrained models; our contrastive human-AI axis does not coincide with a
-reduced one-model reconstruction of their method (Section~\ref{sec:axis}).
+leading principal component of persona space, contrasting a default assistant
+with role-play archetypes, and show it is present in pretrained models. Our
+axis instead separates first-person human and AI identity claims. It is
+already present in a base model, and we trace when it forms across training
+checkpoints, as \citet{bayazit2025crosscoding} do for linguistic
+representations (Section~\ref{sec:formation}). It does not coincide with a
+reduced one-model reconstruction of the Assistant Axis
+(Section~\ref{sec:axis}), and we control for writing register, which also
+moves its projection (Section~\ref{sec:calibration}).
 
 \citet{chua2026consciousness} show that fine-tuning models to claim
 consciousness induces an emergent preference cluster in which self-report can
-dissociate from behavior. We study a related self-report-versus-behavior
-asymmetry by steering with the axis at increasing doses, observing shifts in
-consciousness self-report. Our interventions never mention consciousness, and
-we make no claim about whether the model is conscious; rather, we only study
-how the model's position on the axis changes what it reports.
-Model self-reports are known to shift under many interventions: fine-tuning on
-behavior or introspective self-prediction \citep{betley2025tell,
-binder2024looking}, prompting \citep{berg2025subjective}, and
-activation-level interventions \citep{lindsey2026emergent,
-kim2026consciousness}.
-
+dissociate from behavior. We find a related asymmetry under steering, with an
+intervention that never mentions consciousness, and we make no claim about
+whether the model is conscious. Self-reports also shift under prompting
+\citep{berg2025subjective} and activation-level interventions
+\citep{lindsey2026emergent, kim2026consciousness}, and
 \citet{han2025personality} find that persona injection shifts self-reported
-traits more reliably than behavior, showing that this dissociation is not
-specific to our intervention. A related line of work studies emergent
-misalignment, where narrow fine-tuning on a harmful task makes a model
-broadly misaligned \citep{betley2026em}; internal persona features have been
-shown to causally control this behavior \citep{wang2025persona}.
-\citet{weckauff2026persona} find models that behave harmfully while still
-identifying as aligned. This contrasts with our pattern: in their setting,
-behavior moves while self-identification does not. Together, these results
+traits more reliably than behavior. In emergent misalignment, narrow
+fine-tuning on a harmful task makes a model broadly misaligned
+\citep{betley2026em}, an effect that internal persona features causally
+control \citep{wang2025persona}; \citet{weckauff2026persona} find such models
+behave harmfully while still identifying as aligned, the reverse of our
+pattern, where self-report moves more than behavior. Together, these results
 show that what a model says about itself does not reliably track its
-behavior. Our agentic evaluations use scenarios from \citet{lynch2025agentic};
-our prompt-injection contexts are constructed for this paper
-(Section~\ref{sec:injection}).
+behavior.

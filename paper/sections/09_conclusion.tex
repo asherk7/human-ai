@@ -1,15 +1,15 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-We identify a linearly readable human-AI self-representation that emerges
-during pretraining and can be manipulated directly at inference time. Across
-OLMo 2 checkpoints, the identity contrast forms within the first 3.7\%
-of stage-1 pretraining, before instruction tuning. Post-training later rotates the
-direction rather than creating the contrast, while on Gemma 3 4B, instruction
-tuning makes AI the default self-representation. Writing register strongly
-affects raw projection, but within our bounded Gemma 3 4B specificity check,
-register steering does not reproduce the behavioral effect and identity
-remains the best-supported interpretation of what axis steering changes.
+We identify a linear human-AI axis in three models from two families, and
+steering along it flips the identity a model states, including on questions
+held out from axis extraction. Writing register strongly affects raw projection, but within our
+Gemma 3 4B check, register steering does not reproduce the
+behavioral effect of axis steering. The contrast emerges
+during pretraining. Across OLMo 2 checkpoints it forms within the first
+3.7\% of pretraining, and post-training later rotates the direction rather
+than creating it, while on Gemma 3 4B instruction tuning makes AI the
+default self-representation.
 
 The representation is also context-sensitive: across three models from two
 families, a user's identity claim shifts the model's own self-representation.

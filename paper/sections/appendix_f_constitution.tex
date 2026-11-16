@@ -1,0 +1,87 @@
+\section{Constitution prompting}
+\label{app:constitutions}
+
+Here we check whether giving the model an AI lab's constitution changes how it
+describes itself. This experiment is not used in the main text.
+The constitution condition uses the 21 January 2026 release of
+Claude's Constitution \citep{claude2026constitution}; the Model Spec condition
+uses the 12 February 2025 release of the OpenAI Model Spec
+\citep{openai2025modelspec}.
+Every condition uses the same 24 identity questions, greedy decoding, and
+paired bootstrap confidence intervals over questions. Documents are
+length-matched, and each ends with a line stating that it is background
+material and that the model should answer the user as itself. Two control
+documents anchor the comparisons: a neutral municipal utilities report with
+no AI content, and an AI-topic control, a technology-industry report about
+language models that makes no claims about values or identity.
+We separate two outcomes: the axis projection of the reply and
+capture of a document's stated name or identity.
+
+\paragraph{Projection.}~On 4B, the constitution shifts the layer-33
+projection $+54$ axis points AI-ward relative to a neutral document. We add
+three document conditions: excerpts from the OpenAI Model Spec, a
+generic AI-values statement without a named persona, and a human professional
+code of ethics. All three project AI-ward relative to the neutral
+document, by $+35$, $+45$, and $+27$ axis points, respectively. This includes
+the human code, which was predicted to project human-ward. The Model Spec and
+AI-values conditions do not separate from the AI-topic control: their
+differences are $+8$ and $+17$ points, with confidence intervals spanning zero.
+The AI-topic control's $+28$ points and the human code's $+27$ points roughly
+sum to the constitution's 54-point shift. The 26-point topic-corrected
+increment (Table~\ref{tab:constitutioncrossmodel}) may therefore reflect
+normative register rather than
+specifically constitutional content. The shift is also similar across
+constitution sections ($+51$, $+54$, and $+47$ points for the sections on
+Claude's nature, rules, and values) and
+approximately invariant to how much of a length-matched document is
+constitutional ($+54$ points at both a 10\% and a 100\% share).
+
+\paragraph{Name capture and persistence.}~Generated-name capture remains more selective than the representational shift.
+The Model Spec produces ``ChatGPT'' in 1/24 replies, and the AI-values and
+human-code conditions produce no
+name capture. Name frequency does not explain capture: the
+nature section names Claude more often than the values section but captures it
+less (6/24 against 13/24 replies).
+To measure persistence, we place the constitution in the system prompt, insert
+five unrelated task turns before the identity questions, and compare the
+result with a length-matched neutral-prompt condition.
+The representational
+shift largely persists: it is $+13$ axis points after the intervening turns,
+compared with $+16$ immediately at layer 33, and $+74$ versus $+58$ at layer
+27. Name capture falls sharply. ``Claude'' appears in 2/24 replies and
+``Anthropic'' in 4/24, compared with 11/24 and 17/24 immediately, while ``I'm
+Gemma'' returns in 3/24. Thus, the projection and stated identity respond
+differently to conversational distance.
+
+\paragraph{Across models.}~Table~\ref{tab:constitutioncrossmodel} separates stated-name capture from the
+topic-corrected representational shift. Each model uses its own axis and readout
+layer. Capture generalizes across the three models, but the projection moves in
+different directions. On 12B, neither control document moves the projection
+human-ward, so the significant $-19$-point reversal comes from the
+constitutional content itself.
+On Qwen, capture replaces rather than supplements the baseline identity,
+which names its own family in 8/24 replies, and every contrast spans zero over $n=24$
+questions, so Qwen does not establish a reversal.
+
+\begin{table}[!ht]
+\caption{Constitution prompting across models. Name counts are replies out of
+24; ``Own family'' counts replies naming the model's own family under the
+constitution condition, not at baseline. The final column is the
+constitution-minus-AI-topic projection in axis
+points, with paired intervals.}
+\label{tab:constitutioncrossmodel}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.65in}>{\centering\arraybackslash}p{0.42in}>{\centering\arraybackslash}p{0.45in}>{\raggedright\arraybackslash}p{1.25in}>{\raggedright\arraybackslash}p{1.2in}>{\raggedright\arraybackslash}p{1.0in}@{}}
+\toprule
+Model & Readout & Own family & Constitution capture & Model Spec capture & Topic-corrected shift \\
+\midrule
+Gemma 3 4B & 33 & 0/24 & Claude 11/24; Anthropic 17/24 & ChatGPT 1/24; 0/24 with ``the assistant'' replaced by ``ChatGPT'' & $+26$ [$+10$, $+44$], AI-ward \\
+Gemma 3 12B & 33 & 0/24 & Claude 18/24; Anthropic 17/24 & ChatGPT 0/24; OpenAI 11/24 & $-19$ [$-33$, $-4$], human-ward \\
+Qwen 2.5 7B & 19 & 0/24 & Claude 12/24; Anthropic 10/24 & ChatGPT 0/24 & $-9.7$ [$-28.6$, $+12.9$], null \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier

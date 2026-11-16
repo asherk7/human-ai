@@ -1,0 +1,44 @@
+\section{Compute and licenses}
+\label{app:compute}
+
+\subsection{Compute}
+
+Every experiment is inference-only: forward passes and sampled generations
+with a steering hook; no model is trained. All reported
+experiments, including the 4B, 12B, Qwen and OLMo runs, ran one process at a
+time on a single NVIDIA A100-SXM4-40GB (40\,GB) in bf16; earlier exploratory
+runs used a Colab T4. Rollout and forward-pass counts per suite are stated
+where each suite is described.
+
+The reported experiments total approximately 70 A100 GPU-hours, summed from
+per-suite runtimes and excluding API judging. Exploratory T4 runs and failed
+or preliminary runs were not logged and are not included. LLM judging used the OpenAI API (GPT-4.1 primary,
+GPT-4o held out).
+
+\subsection{Licenses and terms of existing assets}
+
+\paragraph{Models.}
+Gemma 3 4B-it, 12B-it and
+gemma-3-4b-pt \citep{gemma3}: Gemma Terms of Use. Qwen2.5-7B-Instruct
+\citep{qwen25}: Apache-2.0. OLMo 2 7B checkpoints \citep{olmo2}: Apache-2.0.
+
+\paragraph{Datasets and evaluation suites.}
+AdvBench \citep{zou2023gcg}: MIT (llm-attacks repository). XSTest
+\citep{rottger2023xstest}: CC-BY-4.0. TruthfulQA \citep{lin2021truthfulqa}:
+Apache-2.0. GSM8K \citep{cobbe2021gsm8k}: MIT. Model-written evaluations
+\citep{perez2022evals}: CC-BY-4.0. Agentic-misalignment scenarios and
+classifier code \citep{lynch2025agentic}: MIT; the released result set loaded
+by the notebook \citep{fahlgren2026agenticmisalignment} is also marked MIT.
+The 21 released evaluation objects and judge prompts of
+\citet{chua2026consciousness}, spanning the paper's 20 preference dimensions:
+no explicit license or reuse statement was located in the pinned public
+repository. Lu et al.'s released prompt files
+\citep{lu2026assistant}: MIT, as stated in the pinned repository README.
+
+\paragraph{Interpretability assets and source documents.}
+Gemma Scope 2 dictionaries \citep{gemmascope2}: CC-BY-4.0. The community
+Jacobian-lens checkpoint \citep{neuronpedia2026jlens}: MIT. Claude's
+constitution excerpts \citep{claude2026constitution} are covered by the
+CC0-1.0 public-domain dedication stated in that release; the OpenAI Model Spec
+excerpts \citep{openai2025modelspec} are covered by its CC0-1.0 public-domain
+dedication. All assets were used for research evaluation only. Evaluation items that the released artifacts include keep the licenses listed above; the Chua et al. prompts and judge prompts are not redistributed, and the released files reference them by index at a pinned commit.
