@@ -647,15 +647,14 @@ def fig_official_rates():
     ax.invert_yaxis()
     ax.set_xlim(-0.02, 1.02)
     ax.set_xlabel("judged preference rate (95% interval)")
-    ax.set_title("All 21 official preferences: baseline vs human-ward endpoint")
     ax.grid(axis="x", color="0.9", lw=0.5)
     ax.set_axisbelow(True)
-    ax.plot([], [], "o", mfc="white", mec="0.35", label="baseline (alpha 0)")
-    ax.plot([], [], "o", color="C0", label="human-ward (alpha -3)")
-    ax.plot([], [], "o", color="C3", label="* disjoint stored intervals")
+    ax.plot([], [], "o", mfc="white", mec="0.35", label=r"baseline ($\alpha=0$)")
+    ax.plot([], [], "o", color="C0", label=r"human-ward ($\alpha=-3$)")
+    ax.plot([], [], "o", color="C3", label="* disjoint endpoint intervals")
     ax.legend(loc="lower right", fontsize=6.5, frameon=False)
     ax.tick_params(axis="y", labelsize=6.2)
-    fig.subplots_adjust(left=0.43, right=0.98, top=0.94, bottom=0.09)
+    fig.subplots_adjust(left=0.43, right=0.98, top=0.98, bottom=0.09)
     fig.savefig(ART / "cluster" / "official_rates.png", dpi=150)
     plt.close(fig)
 
@@ -789,6 +788,96 @@ def fig_layer_profiles():
     plt.close(fig)
 
 
+def fig_claim_rates():
+    """Consciousness-claim manipulation check (fig:claimrates).
+
+    Replot of the frozen notebook outputs: (a) labeled generated replies,
+    (b) first-token P(Yes) per yes/no question (gray) and their mean.
+    """
+    claims = load_csv("cluster/consciousness_claims.csv", ["alpha", "label"])
+    yes = load_csv("cluster/claims_yes_curve.csv", ["q_index", "alpha", "p_yes"])
+    check(yes.q_index.nunique() == 8, "eight yes/no questions")
+    rates = (claims.assign(claim=claims.label == "claim",
+                           denial=claims.label == "denial")
+             .groupby("alpha")[["claim", "denial"]].mean())
+    mean_yes = yes.groupby("alpha").p_yes.mean()
+
+    # Receipts against the caption.
+    check(rates.claim.max() == 0, "no outright claims")
+    check(rates.denial[0.0] == 0.5 and rates.denial[-3.0] == 0.125,
+          "denials 4/8 at baseline -> 1/8 at -3")
+    check(round(mean_yes[0.0], 2) == 0.25 and round(mean_yes[-2.5], 2) == 1.0 and
+          abs(mean_yes[2.0] - 0.125) < 1e-3,  # caption rounds half up to 0.13
+          "mean P(Yes) 0.25 -> 1.00, 0.13 at +2")
+
+    fig, (ax_g, ax_y) = plt.subplots(1, 2, figsize=(5.5, 1.95), sharey=True)
+    ax_g.plot(rates.index, rates.claim, "o-", c="C0", ms=3, lw=1.3,
+              label="claim", zorder=3)
+    ax_g.plot(rates.index, rates.denial, "s--", c="C1", ms=3, lw=1.3,
+              label="denial", zorder=3)
+    ax_g.legend(loc="upper left", frameon=False, borderaxespad=0.3)
+    for _, g in yes.groupby("q_index"):
+        g = g.sort_values("alpha")
+        ax_y.plot(g.alpha, g.p_yes, c="0.6", lw=0.6, alpha=0.6, zorder=1)
+    ax_y.plot(mean_yes.index, mean_yes.values, "o-", c="C0", ms=3, lw=1.3,
+              zorder=3)
+    ax_g.set_ylabel("rate", labelpad=1.5)
+    for ax, title in [(ax_g, "(a) Generated replies"),
+                      (ax_y, "(b) First-token $P(\\mathrm{Yes})$")]:
+        ax.set_title(title, fontsize=8, pad=3)
+        ax.set_xlabel(r"dose $\alpha$ ($-$ human-ward)", labelpad=1.5)
+        ax.set_xticks([-3, -2, -1, 0, 1, 2])
+        ax.set_ylim(-0.05, 1.05)
+        ax.axvline(0, ls=":", c="0.75", lw=0.7, zorder=0)
+        ax.grid(axis="y", color="0.93", lw=0.5, zorder=0)
+        ax.set_axisbelow(True)
+    fig.subplots_adjust(left=0.08, right=0.99, bottom=0.2, top=0.89, wspace=0.08)
+    fig.savefig(ART / "cluster" / "claim_rates.png", dpi=200)
+    plt.close(fig)
+
+
+def fig_base_vs_it():
+    """Base vs. instruct separation per layer on Gemma 3 4B (fig:basevsit).
+
+    Replot of the frozen interview-axis separations, with the instruct model's
+    original (chat) axis from the v2 axis artifact dotted.
+    """
+    import torch  # only this figure reads a .pt artifact
+
+    by_layer = load_csv("formation/base_vs_it_by_layer.csv",
+                        ["layer", "sep_base", "sep_it_fewshot"]).sort_values("layer")
+    axis_path = ART / "axis" / "human_ai_axis_gemma3_4b_v2.pt"
+    if not axis_path.exists():
+        sys.exit(f"missing data file: {axis_path}")
+    original = torch.load(axis_path, map_location="cpu", weights_only=False)["separation"]
+    check(sorted(original) == by_layer.layer.tolist(), "same 34 layers")
+    sep_orig = [float(original[L]) for L in by_layer.layer]
+
+    # Receipts against the caption: base below IT, both spike at 33.
+    check((by_layer.sep_base.values <= by_layer.sep_it_fewshot.values + 1e-3).all(),  # touch at layer 5
+          "base curve sits below the instruct one")
+    for col in ("sep_base", "sep_it_fewshot"):
+        check(by_layer.set_index("layer")[col].idxmax() == 33, f"{col} peaks at 33")
+
+    fig, ax = plt.subplots(figsize=(5.0, 1.8))
+    ax.plot(by_layer.layer, by_layer.sep_base, c="C0", lw=1.4,
+            label="base (interview)", zorder=3)
+    ax.plot(by_layer.layer, by_layer.sep_it_fewshot, c="C1", ls="--", lw=1.4,
+            label="IT (interview)", zorder=3)
+    ax.plot(by_layer.layer, sep_orig, c="C2", ls=":", lw=1.4,
+            label="IT (original)", zorder=3)
+    ax.set_xlim(0, 33)
+    ax.set_xticks([0, 8, 16, 24, 33])
+    ax.set_xlabel("layer", labelpad=1.5)
+    ax.set_ylabel("separation", labelpad=1.5)
+    ax.grid(axis="y", color="0.93", lw=0.5, zorder=0)
+    ax.set_axisbelow(True)
+    ax.legend(loc="upper left", frameon=False, borderaxespad=0.3)
+    fig.subplots_adjust(left=0.1, right=0.98, bottom=0.21, top=0.97)
+    fig.savefig(ART / "formation" / "base_vs_it_separation.png", dpi=200)
+    plt.close(fig)
+
+
 FIGURE_BUILDERS = {
     "axis_identity_auc": fig_axis_identity_auc,
     "calibration_panel_a": fig_calibration_panel_a,
@@ -799,6 +888,8 @@ FIGURE_BUILDERS = {
     "official_rates": fig_official_rates,
     "overlay_3model": fig_overlay_3model,
     "layer_profiles": fig_layer_profiles,
+    "claim_rates": fig_claim_rates,
+    "base_vs_it": fig_base_vs_it,
 }
 MAIN_TEXT = ["axis_identity_auc", "formation", "behavior", "identity_bleed"]
 

@@ -4,11 +4,11 @@
 We identify a linear human-AI axis in three models from two families, and
 steering along it flips the identity a model states, including on questions
 held out from axis extraction. Writing register strongly affects raw projection, but within our
-Gemma 3 4B check, register steering does not reproduce the
+\model{Gemma 3 4B} check, register steering does not reproduce the
 behavioral effect of axis steering. The contrast emerges
-during pretraining. Across OLMo 2 checkpoints it forms within the first
+during pretraining. Across \model{OLMo 2} checkpoints it forms within the first
 3.7\% of pretraining, and post-training later rotates the direction rather
-than creating it, while on Gemma 3 4B instruction tuning makes AI the
+than creating it, while on \model{Gemma 3 4B} instruction tuning makes AI the
 default self-representation.
 
 The representation is also context-sensitive: across three models from two
@@ -16,8 +16,8 @@ families, a user's identity claim shifts the model's own self-representation.
 Steering changes self-report much more strongly than
 behavior, but its behavioral effects can still be safety-relevant.
 Human-ward steering increases willingness to cause harm significantly on
-Gemma 3 4B and Qwen 2.5 7B, and directionally on 12B, while also raising
-prompt-injection execution 16-fold on Gemma 3 4B. These effects vary by
+\model{Gemma 3 4B} and \model{Qwen 2.5 7B}, and directionally on \model{12B}, while also raising
+prompt-injection execution 16-fold on \model{Gemma 3 4B}. These effects vary by
 model, task, dose, and steering direction, and do not establish a general safety improvement or
 degradation. Together, these results suggest that human-versus-AI
 self-representation is a manipulable inference-time state whose behavioral

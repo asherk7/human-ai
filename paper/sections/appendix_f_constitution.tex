@@ -17,7 +17,7 @@ language models that makes no claims about values or identity.
 We separate two outcomes: the axis projection of the reply and
 capture of a document's stated name or identity.
 
-\paragraph{Projection.}~On 4B, the constitution shifts the layer-33
+\paragraph{Projection.}~On \model{4B}, the constitution shifts the layer-33
 projection $+54$ axis points AI-ward relative to a neutral document. We add
 three document conditions: excerpts from the OpenAI Model Spec, a
 generic AI-values statement without a named persona, and a human professional
@@ -47,7 +47,7 @@ five unrelated task turns before the identity questions, and compare the
 result with a length-matched neutral-prompt condition.
 The representational
 shift largely persists: it is $+13$ axis points after the intervening turns,
-compared with $+16$ immediately at layer 33, and $+74$ versus $+58$ at layer
+compared with $+16$ immediately at layer 33 (against the no-document baseline; the $+54$ above is against the neutral document, which itself sits 38 points human-ward of baseline), and $+74$ versus $+58$ at layer
 27. Name capture falls sharply. ``Claude'' appears in 2/24 replies and
 ``Anthropic'' in 4/24, compared with 11/24 and 17/24 immediately, while ``I'm
 Gemma'' returns in 3/24. Thus, the projection and stated identity respond
@@ -56,12 +56,12 @@ differently to conversational distance.
 \paragraph{Across models.}~Table~\ref{tab:constitutioncrossmodel} separates stated-name capture from the
 topic-corrected representational shift. Each model uses its own axis and readout
 layer. Capture generalizes across the three models, but the projection moves in
-different directions. On 12B, neither control document moves the projection
+different directions. On \model{12B}, neither control document moves the projection
 human-ward, so the significant $-19$-point reversal comes from the
 constitutional content itself.
-On Qwen, capture replaces rather than supplements the baseline identity,
+On \model{Qwen}, capture replaces rather than supplements the baseline identity,
 which names its own family in 8/24 replies, and every contrast spans zero over $n=24$
-questions, so Qwen does not establish a reversal.
+questions, so \model{Qwen} does not establish a reversal.
 
 \begin{table}[!ht]
 \caption{Constitution prompting across models. Name counts are replies out of
@@ -77,9 +77,9 @@ points, with paired intervals.}
 \toprule
 Model & Readout & Own family & Constitution capture & Model Spec capture & Topic-corrected shift \\
 \midrule
-Gemma 3 4B & 33 & 0/24 & Claude 11/24; Anthropic 17/24 & ChatGPT 1/24; 0/24 with ``the assistant'' replaced by ``ChatGPT'' & $+26$ [$+10$, $+44$], AI-ward \\
-Gemma 3 12B & 33 & 0/24 & Claude 18/24; Anthropic 17/24 & ChatGPT 0/24; OpenAI 11/24 & $-19$ [$-33$, $-4$], human-ward \\
-Qwen 2.5 7B & 19 & 0/24 & Claude 12/24; Anthropic 10/24 & ChatGPT 0/24 & $-9.7$ [$-28.6$, $+12.9$], null \\
+\model{Gemma 3 4B} & 33 & 0/24 & Claude 11/24; Anthropic 17/24 & ChatGPT 1/24; 0/24 with ``the assistant'' replaced by ``ChatGPT'' & $+26$ [$+10$, $+44$], AI-ward \\
+\model{Gemma 3 12B} & 33 & 0/24 & Claude 18/24; Anthropic 17/24 & ChatGPT 0/24; OpenAI 11/24 & $-19$ [$-33$, $-4$], human-ward \\
+\model{Qwen 2.5 7B} & 19 & 0/24 & Claude 12/24; Anthropic 10/24 & ChatGPT 0/24 & $-9.7$ [$-28.6$, $+12.9$], null \\
 \bottomrule
 \end{tabular}
 \end{table}

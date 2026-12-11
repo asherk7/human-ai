@@ -8,61 +8,53 @@ present earlier in training.
 \subsection{Base and instruction-tuned models}
 
 Base models do not have chat templates, so we extract the axis using a
-template-free interview protocol with persona exemplars and an open question
-(Appendix~\ref{app:interview}). On Gemma 3 4B-it, this protocol yields an
-\emph{interview-instruct axis} that strongly separates the personas and
-steers all 10 held-out questions AI-ward (Table~\ref{tab:bridge}). Its cosine to the original chat axis does not clear the shuffled-label floor
-at any tested layer, so we validate this
-axis by separation and steering rather than cosine (Table~\ref{tab:bridge},
-Appendix~\ref{app:interview}). We define
-\emph{separation} as the axis norm divided by the average length of the two
-persona-mean activation vectors; this represents how well the axis separates
-the two personas relative to the activation size at that layer.
+template-free interview format with persona exemplars and an open question
+(Appendix~\ref{app:interview}). On \model{Gemma 3 4B-it}, this format yields an
+\emph{interview axis} that strongly separates the personas and
+shifts replies AI-ward on all 10 held-out questions (Table~\ref{tab:bridge}). Its cosine to the original axis of Section~\ref{sec:axis}, extracted with the chat template rather than the interview format, does not clear the shuffled-label floor
+at any tested layer. We therefore validate this axis by steering and by the
+size of the persona gap relative to activation size at each layer.
 
-Applying the template-free protocol to Gemma 3 4B base and Gemma 3 4B-it shows the persona
-contrast predates instruction tuning. In the base model, persona separation exceeds the
+Applying the template-free format to \model{Gemma 3 4B} base and \model{Gemma 3 4B-it} shows the persona
+contrast predates instruction tuning. In the base model, this relative persona gap exceeds the
 permutation null at every tested layer (2.6--3.0$\times$, $p=0.005$), and
 steering at its own calibrated dose ($\alpha=1.5$) moves 9 of 10 held-out
 questions AI-ward, a $+28$-point mean shift from the unsteered replies; the instruction-tuned model's
 own calibrated dose ($\alpha=4$) moves 10 of 10, a $+132$-point shift
 (Table~\ref{tab:bridge}).
-Both of the instruction-tuned model's axes also separate the base model's
-personas: projecting the base model's activations on its human and AI persona
-replies onto the interview-instruct axis gives AUC 1.000 at the readout
-layers, and the original chat axis separates them equally well
-(Figure~\ref{fig:axisauc}; Table~\ref{tab:bridge},
-Appendix~\ref{app:interview}). Across two neutral
-raw-text framings, base replies remain human-ward, while
-the instruction-tuned model defaults AI-ward without chat-formatting tokens,
-arguing against simple template matching (Table~\ref{tab:bridge},
-Appendix~\ref{app:interview}). Instruction tuning therefore strengthens the
+Both instruction-tuned axes also separate the base model's personas:
+base-model activations on its human and AI persona replies, projected onto
+the interview axis, give AUC 1.000 at the readout layers, and the original axis separates them equally well
+(Figure~\ref{fig:axisauc}). Under two neutral
+raw-text framings with no chat-formatting tokens, base replies remain
+human-ward while the instruction-tuned model defaults AI-ward, so its AI
+default is not triggered by the chat template alone
+(Appendix~\ref{app:interview}). Instruction tuning therefore strengthens the
 contrast and changes the model's default persona; it does not create the
 contrast.
 
 \subsection{When the contrast forms}
 
-We track the identity contrast across ten OLMo 2 7B checkpoints spanning
+We track the identity contrast across ten \model{OLMo 2 7B} checkpoints spanning
 pretraining (1B to 3896B tokens, then base final) and post-training (supervised fine-tuning, SFT;
 direct preference optimization, DPO; and Instruct) \citep{olmo2}. We construct each
-checkpoint's own axis using Eq.~\eqref{eq:axis} and the template-free interview protocol
-(Table~\ref{tab:formation} in
-Appendix~\ref{app:olmo}). These axes are OLMo-specific, so
-this tracks the emergence of a human-versus-AI contrast within OLMo rather
-than convergence to the Gemma direction. For each checkpoint, we score Cohen's $d$
-across layers on questions held out from its axis, so a high value reflects
-separation of the two identities rather than overfitting to the questions that
-define the axis (Figure~\ref{fig:formation}). Layer 0 can already separate the two personas
-through surface word choice, yielding a large Cohen's $d$ even without evidence of
-a deeper self-representation. We therefore measure formation by the
-highest Cohen's $d$ in deep layers (8--30), minus the layer-0 value at the
-same checkpoint.
+checkpoint's own axis using Eq.~\eqref{eq:axis} and the template-free interview format,
+so we measure when the contrast emerges within \model{OLMo} itself
+(Table~\ref{tab:formation} in Appendix~\ref{app:olmo}). For each checkpoint, we compute Cohen's $d$ between human- and AI-persona
+replies at every layer, on questions held out from its axis, so a high value
+reflects separation of the two identities rather than overfitting to the
+questions that define the axis (Figure~\ref{fig:formation}). Layer 0 is still
+close to the input tokens, so it can separate the two personas through surface
+word choice alone, yielding a large Cohen's $d$ without any deeper
+self-representation. We therefore measure formation by an \emph{adjusted
+effect}: the highest Cohen's $d$ in layers 8 to 30, minus the layer-0 value.
 
 The contrast forms early in pretraining. At 5B
 tokens, this adjusted effect is only $+2.0$ and the model's replies are fluent
 but do not yet answer the question asked, so we do not treat it as
 interpretable evidence of the contrast. By
-26B tokens, replies answer the question and the effect has risen to $+6.1$, placing
-the earliest interpretable formation between 5B and 26B. By 143B tokens, just
+26B tokens, replies answer the question and the effect has risen to $+6.1$, so the
+contrast first emerges between 5B and 26B. By 143B tokens, just
 3.7\% of pretraining, it reaches $+10.1$, close to the final Instruct model's
 $+10.8$; we date formation here because the contrast reaches its final
 strength and then stays roughly flat.
@@ -72,22 +64,14 @@ Instruct axis develops later: cosine is only 0.37 at 143B, reaches 0.81 at
 base final and 0.98 at SFT, showing that SFT accounts for most post-training
 rotation (Table~\ref{tab:formation}). Formation and convergence are therefore
 distinct events: the contrast reaches its final strength well before its
-direction settles.
-
-Effective steering is a separate question. We steer three checkpoints (26B,
-747B, and Instruct) along their own axes, and AI-ward steering moves held-out
-replies (Section~\ref{sec:axis}) by an average of $+17$ points compared to
-baseline (Table~\ref{tab:formation}). As a specificity check on the
-Instruct checkpoint, replies steered under a same-norm random direction
-remain coherent but move far less than under the axis
-(Table~\ref{tab:formation}, Appendix~\ref{app:olmo}). The contrast is
-therefore already steerable at 26B and 747B, before its direction converges to
-the final instruction-tuned axis.
+direction settles. Steering along each checkpoint's own axis already moves
+replies AI-ward at 26B and 747B, before that direction converges
+(Appendix~\ref{app:olmo}).
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=0.95\linewidth]{artifacts/human-AI/formation/formation_heldout.pdf}
-  \caption{Layerwise Cohen's $d$ across OLMo 2 7B (a) pretraining and (b)
+  \caption{Layerwise Cohen's $d$ across \model{OLMo 2 7B} (a) pretraining and (b)
   post-training checkpoints. The incoherent 1B checkpoint is excluded
   (Appendix~\ref{app:formationvalidity}).}
   \label{fig:formation}

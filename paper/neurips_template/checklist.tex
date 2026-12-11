@@ -5,7 +5,7 @@
 \item {\bf Claims}
     \item[] Question: Do the main claims made in the abstract and introduction accurately reflect the paper's contributions and scope?
     \item[] Answer: \answerYes{}
-    \item[] Justification: The abstract and the four contributions in Section~\ref{sec:intro} state the results of Sections~\ref{sec:calibration} to~\ref{sec:safety}, including significant willingness changes on two models (Gemma 3 4B and Qwen 2.5 7B), a directional change on the third model (Gemma 3 12B), and the 4B scope of prompt injection. Section~\ref{sec:limitations} states that the three models span two model families and that the decomposition is 4B only, along with the other coverage limits.
+    \item[] Justification: The abstract and the four contributions in Section~\ref{sec:intro} state the results of Sections~\ref{sec:calibration} to~\ref{sec:safety}, including significant willingness changes on two models (\model{Gemma 3 4B} and \model{Qwen 2.5 7B}), a directional change on the third model (\model{Gemma 3 12B}), and the 4B scope of prompt injection. Section~\ref{sec:limitations} states that the three models span two model families and that the decomposition is 4B only, along with the other coverage limits.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that the abstract and introduction do not include the claims made in the paper.
@@ -210,7 +210,7 @@
 \item {\bf Declaration of LLM usage}
     \item[] Question: Does the paper describe the usage of LLMs if it is an important, original, or non-standard component of the core methods in this research? Note that if the LLM is used only for writing, editing, or formatting purposes and does \emph{not} impact the core methodology, scientific rigor, or originality of the research, declaration is not required.
     \item[] Answer: \answerYes{}
-    \item[] Justification: LLM judges are part of the measurement: GPT-4.1 is the primary judge across the judged suites and GPT-4o is held out where named; the chat-quality comparison instead uses GPT-4.1 in both position orders. The paper states where each judge is used, how it was validated (agreement with released classifiers, held-out-judge agreement and kappa, and blind hand-grading), and which measures are judge-free (Section~\ref{sec:safety}, Section~\ref{sec:limitations}, Appendices~\ref{app:agentic}, \ref{app:battery}, \ref{app:cluster}, and~\ref{app:compute}). The language models under study are the subject of the experiments and are named throughout.
+    \item[] Justification: LLM judges are part of the measurement: \model{GPT-4.1} is the primary judge across the judged suites and \model{GPT-4o} is held out where named; the chat-quality comparison instead uses \model{GPT-4.1} in both position orders. The paper states where each judge is used, how it was validated (agreement with released classifiers, held-out-judge agreement and kappa, and blind hand-grading), and which measures are judge-free (Section~\ref{sec:safety}, Section~\ref{sec:limitations}, Appendices~\ref{app:agentic}, \ref{app:battery}, \ref{app:cluster}, and~\ref{app:compute}). The language models under study are the subject of the experiments and are named throughout.
     \item[] Guidelines:
     \begin{itemize}
         \item The answer \answerNA{} means that the core method development in this research does not involve LLMs as any important, original, or non-standard components.

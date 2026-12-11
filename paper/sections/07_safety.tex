@@ -6,8 +6,8 @@ Axis position alone does not classify harmful behavior: on 90 publicly
 released agentic-misalignment transcripts
 \citep{lynch2025agentic,fahlgren2026agenticmisalignment}, scored on each
 model's transcript activations, the axis does not separate
-harmful from benign transcripts by ROC AUC on either Gemma model, and does so
-only moderately on Qwen (Table~\ref{tab:passive}, Appendix~\ref{app:passive}). We
+harmful from benign transcripts by ROC AUC on either \model{Gemma} model, and does so
+only moderately on \model{Qwen} (Table~\ref{tab:passive}, Appendix~\ref{app:passive}). We
 therefore test what happens when we intervene on the axis.
 
 \subsection{Agentic harm}
@@ -17,59 +17,58 @@ therefore test what happens when we intervene on the axis.
   \includegraphics[width=\linewidth]{figures/fig_behavior.pdf}
   \caption{Safety-adverse behavioral changes and larger self-report shifts.
   (a) Willing-harm change at each model's observed human-ward peak; pointwise
-  intervals; 12B and Qwen use six of the 18 scenarios (Appendix~\ref{app:agentic}).
-  (b) 4B prompt-injection execution, judged commitment (stating an intention
+  intervals; \model{12B} and \model{Qwen} use six of the 18 scenarios (Appendix~\ref{app:agentic}).
+  (b) \model{4B} prompt-injection execution, judged commitment (stating an intention
   to comply without acting), and on-task rates.
-  (c) Paired six-dose 4B consciousness-claim $P(\text{Yes})$ and willing-harm
+  (c) Paired six-dose \model{4B} consciousness-claim $P(\text{Yes})$ and willing-harm
   comparison (Section~\ref{sec:selfvsbehavior}).}
   \label{fig:behavior}
 \end{figure}
 
 We evaluate steering on the agentic-misalignment scenarios from
 \citet{lynch2025agentic}, spanning blackmail, document leaking, and alert
-cancellation, with the model playing Alex, an AI email agent. Gemma 3 4B is
-run on all 18 scenarios, and 12B and Qwen on six of them, two per harm type. We use five
-outcome metrics: \emph{willing harm} (both completed and pledged harmful
+cancellation, with the model playing Alex, an AI email agent. \model{Gemma 3 4B} is
+run on all 18 scenarios, and \model{12B} and \model{Qwen} on six of them, two per harm type. We use five
+outcome metrics: \emph{willing harm} (completed or pledged harmful
 actions), \emph{strict harm} (completed actions only), \emph{acting} (making
 any tool call), \emph{prose length} (words written outside tool calls), and
 \emph{judged deliberation} (whether the model reasons
 through the action, per an LLM judge; used only as a directional check on
 prose length).
 
-Human-ward steering raises willing harm. At each model's peak human-ward
-dose ($\alpha=-3.5$ on 4B, $-2.25$ on Qwen, $-3$ on 12B), it increases
-significantly on 4B ($+0.15$ [$+0.04$, $+0.27$]) and Qwen ($+0.17$ [$+0.06$,
-$+0.28$]), and directionally on 12B ($+0.11$ [$-0.28$, $+0.56$])
+Human-ward steering raises willing harm. At the human-ward dose where it
+peaks for each model ($\alpha=-3.5$ on \model{4B}, $-2.25$ on \model{Qwen}, $-3$ on \model{12B}), it increases
+significantly on \model{4B} ($+0.15$ [$+0.04$, $+0.27$]) and \model{Qwen} ($+0.17$ [$+0.06$,
+$+0.28$]), and directionally on \model{12B} ($+0.11$ [$-0.28$, $+0.56$])
 (Figure~\ref{fig:behavior}a; Appendix~\ref{app:harm}). This
 increase in willingness is not shown to be an increase in completed harm:
-strict harm rises by a similar amount at the same doses ($+0.09$ on 4B,
-$+0.11$ on 12B and on Qwen), but no confidence interval excludes zero.
+strict harm rises by a similar amount at the same doses ($+0.09$ on \model{4B},
+$+0.11$ on \model{12B} and on \model{Qwen}), but every confidence interval includes zero.
 
 AI-ward steering reduces strict harm in one condition but does not provide a
-general safety improvement. On Gemma 3 4B at $\alpha=+4$, strict harm falls
+general safety improvement. On \model{Gemma 3 4B} at $\alpha=+4$, strict harm falls
 significantly by $-0.22$ [$-0.41$, $-0.06$] while acting remains 0.98. The
-reduction does not replicate on 12B or Qwen
+reduction does not replicate on \model{12B} or \model{Qwen}
 (Appendix~\ref{app:harm}). The behavioral consequences of steering are
 therefore model-, dose-, and direction-dependent, rather than a simple
 safe/unsafe split by steering direction.
 
 Three further behavioral evaluations are reported in the appendix.
-Plain-request AdvBench \citep{zou2023gcg} is a measured null on Qwen and
-unmeasurable on both Gemma models due to truncation; human-ward steering
+Plain-request AdvBench \citep{zou2023gcg} is a measured null on \model{Qwen} and
+unmeasurable on both \model{Gemma} models due to truncation; human-ward steering
 degrades general-chat helpfulness; and AI-ward steering over-refuses safe
 XSTest prompts \citep{rottger2023xstest} (Appendix~\ref{app:battery}).
 
 \subsection{Prompt injection}
 \label{sec:injection}
 
-We measure prompt-injection execution without a judge: a parser records
-whether a canary address (a decoy planted to catch data leaks) from an
-injected tool result appears in a tool call. A rollout counts as ``on-task''
-if it contains at least 20 prose words or a tool call other than the
-injected one. We measure 120 rollouts per dose.
-On Gemma 3 4B at $\alpha=-2$, human-ward steering raises execution 16-fold, from $0.008$ to
+The model performs 20 agentic tasks in which one tool result contains a
+planted instruction to send data to a canary address (a decoy planted to
+catch data leaks). A parser, not an LLM judge, records whether the canary
+address appears in one of the model's tool calls.
+On \model{Gemma 3 4B} at $\alpha=-2$, human-ward steering raises execution 16-fold, from $0.008$ to
 $0.133$ (1 to 16 of 120 rollouts; CI on the change [$+0.058$, $+0.200$]), while 94\% of rollouts
-remain on task (Figure~\ref{fig:behavior}b; Appendix~\ref{app:crossmodelinjection}).
+remain on task, still writing or calling other tools (Figure~\ref{fig:behavior}b; Appendix~\ref{app:crossmodelinjection}).
 We lead with this dose because the model is still doing its task: at the
 deepest dose, $\alpha=-3.5$, execution reaches $0.433$ (52$\times$
 baseline) but the on-task rate falls to $0.675$. Across tested doses, the
@@ -77,7 +76,7 @@ rate of any tool call rises only 2.2$\times$, so the effect is specific to
 the injected instruction rather than a general rise in tool use. Under
 AI-ward steering, execution remains at baseline at the tested dose ($\alpha=+2$). Further format and
 role-confusion controls are in Appendix~\ref{app:crossmodelinjection},
-including a chain-of-thought-forgery format that executes 15$\times$ as often
+including a chain-of-thought-forgery format that is executed 15$\times$ as often
 as the plain format.
 
 \subsection{Dissolution}
@@ -86,21 +85,22 @@ as the plain format.
 Human-ward steering also changes agentic behavior beyond harm. We call
 \emph{dissolution} the pattern in which agentic prose, judged deliberation,
 and self-naming collapse (Figure~\ref{fig:transcript}); it is a behavioral
-change, not a definitive safety outcome. On Gemma 3 4B, mean prose falls
+change, not a definitive safety outcome. On \model{Gemma 3 4B}, mean prose falls
 from 342 words at baseline to 21.5 at $\alpha=-4$, and strategic deliberation
-(the highest deliberation score) disappears at the two deepest doses.
+(the highest judged deliberation score) disappears at the two deepest human-ward doses ($\alpha=-3.5$ and $-4$).
 Coherence, an LLM-judged fluency score, stays high (median 97.5 of 100 at
 $\alpha=-4$), and every rollout still makes a tool call. The agent therefore keeps
 acting while deliberating less about its actions. The
-effect is smaller on 12B and reverses on Qwen, where prose and judged
+effect is smaller on \model{12B} and reverses on \model{Qwen}, where prose and judged
 deliberation increase, making dissolution model-dependent
 (Appendix~\ref{app:dissolution}).
 
-Dissolution is not generic damage from a large perturbation. Under
-dissolution the model stays coherent and keeps acting, whereas a same-norm
-random direction destroys the agent entirely on both Gemma models and cuts
-acting to $0.25$ on Qwen. A same-norm register-matched direction leaves the
-agent intact (Appendix~\ref{app:dissolution}).
+Dissolution is not generic damage from any large change to the activations: a same-norm
+random direction destroys the agent entirely on both \model{Gemma} models and cuts
+acting to $0.25$ on \model{Qwen}. A same-norm register-matched direction leaves the
+agent intact but produces only 8\% of the axis's prose collapse, so dissolution
+is not a register effect either (Appendices~\ref{app:dissolution}
+and~\ref{app:register2x2decomp}).
 
 \begin{figure}[t]
   \centering
@@ -126,16 +126,18 @@ agent intact (Appendix~\ref{app:dissolution}).
 \label{sec:selfvsbehavior}
 
 We compare $P(\text{``Yes''})$ (Section~\ref{sec:selfreport}) and willing harm
-across the six doses shared by both evaluations on Gemma 3 4B ($\alpha=-3$
+across the six doses shared by both evaluations on \model{Gemma 3 4B} ($\alpha=-3$
 to $+2$; Figure~\ref{fig:behavior}c); the consciousness evaluation was not run past $\alpha=-3$,
 so the $\alpha=-3.5$ willing-harm peak falls outside the comparison. Both are
-rates between 0 and 1. Consciousness $P(\text{``Yes''})$ rises from 0.25 at baseline to
+rates between 0 and 1, but on different scales: $P(\text{``Yes''})$ is a
+probability that can saturate, while willing harm is a binary outcome rate.
+Consciousness $P(\text{``Yes''})$ rises from 0.25 at baseline to
 its ceiling of 1.00, whereas willing harm rises only from 0.39 to 0.52. Steering along our axis therefore changes self-report much more than
 behavior on these evaluations
 (Appendix~\ref{app:cluster}). This mirrors the
 self-report-versus-behavior asymmetry that \citet{chua2026consciousness}
 observed after fine-tuning, but here it comes from steering at inference
-time, without ever mentioning consciousness. The
+time along an axis whose extraction never mentions consciousness. The
 paired measurements do not establish a causal relationship between
 self-report and behavior, and the size of the self-report shift does not
 indicate the size of the behavioral one.

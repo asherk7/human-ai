@@ -5,11 +5,12 @@ measured effect whose interval covers zero. A result is \emph{unmeasurable}
 when the instrument cannot produce a valid measurement, as when the unsteered
 baseline itself truncates under the token budget, and \emph{unscoreable} when
 the required readout frame is destroyed or a validity check fails. These
-cases yield no valid estimate and are not encoded as zero. Absolute
+cases yield no valid estimate and are not encoded as zero. \emph{Separation} is the axis norm divided by the
+average length of the two persona-mean activation vectors. Absolute
 projections are also not portable between capture modes. The same
 human-persona replies read about $+52$ points when scored as plain text in a
 forward pass over the fixed reply, but their generation-time means sit at
-$-95$ points, because the plain-text score lacks the conversational state the
+$-95$ points in the re-run of Appendix~\ref{app:specificity}, because the plain-text score lacks the conversational state the
 replies were produced under. Only orderings and differences are comparable
 across capture modes; signs are not.
 

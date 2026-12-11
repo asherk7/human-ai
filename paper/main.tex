@@ -24,6 +24,7 @@
 \usepackage{microtype}
 \usepackage{xcolor}
 \usepackage{graphicx}
+\newcommand{\model}[1]{\textsc{#1}}
 
 \usepackage{placeins}
 
@@ -40,7 +41,7 @@
   \author{%
     Asher Khan\textsuperscript{\dag}, Benjamin Lee, McNair Shah\textsuperscript{\S} \\
     Algoverse AI Research \\
-    \texttt{masherk03@gmail.com}, \texttt{benjamin\_j\_lee@berkeley.edu}, \texttt{mcnairs@andrew.cmu.edu}
+    \texttt{20mak11@queensu.ca}, \texttt{benjamin\_j\_lee@berkeley.edu}, \texttt{mcnairs@andrew.cmu.edu}
   }
   \makeatletter
   \g@addto@macro\@thanks{{%
@@ -74,7 +75,7 @@
 \begin{ack}
 This work was conducted through the Algoverse AI Research Program. We thank
 Kevin Zhu and Archana Vaidheeswaran for organizing the program and for
-bringing the authors together.
+bringing the authors together. No external funding supported this work.
 \end{ack}
 \fi
 
@@ -105,12 +106,13 @@ feedback on the manuscript.
 \section*{Appendix Contents}
 \small
 \appendixtocsection{A}{The axis: layers, dose, and held-out steering}
-\appendixtocsubsection{A.1}{Steering-layer selection}
-\appendixtocsubsection{A.2}{Readout-layer selection}
-\appendixtocsubsection{A.3}{Dose calibration}
-\appendixtocsubsection{A.4}{Held-out identity steering on three models}
-\appendixtocsubsection{A.5}{Alternative extraction methods and resampling stability}
-\appendixtocsubsection{A.6}{Comparison with the Assistant Axis}
+\appendixtocsubsection{A.1}{Extraction details}
+\appendixtocsubsection{A.2}{Steering-layer selection}
+\appendixtocsubsection{A.3}{Readout-layer selection}
+\appendixtocsubsection{A.4}{Dose calibration}
+\appendixtocsubsection{A.5}{Held-out identity steering on three models}
+\appendixtocsubsection{A.6}{Alternative extraction methods and resampling stability}
+\appendixtocsubsection{A.7}{Comparison with the Assistant Axis}
 \appendixtocsection{B}{Validating the identity interpretation}
 \appendixtocsubsection{B.1}{Role and chat-template controls}
 \appendixtocsubsection{B.2}{Identity-by-register factorial}
@@ -120,8 +122,8 @@ feedback on the manuscript.
 \appendixtocsubsection{B.6}{Jacobian-lens readout}
 \appendixtocsubsection{B.7}{Further specificity checks}
 \appendixtocsection{C}{Formation}
-\appendixtocsubsection{C.1}{Interview-frame extraction on Gemma 3 4B}
-\appendixtocsubsection{C.2}{OLMo checkpoints}
+\appendixtocsubsection{C.1}{Interview-format extraction on \texorpdfstring{\model{Gemma 3 4B}}{Gemma 3 4B}}
+\appendixtocsubsection{C.2}{\texorpdfstring{\model{OLMo}}{OLMo} checkpoints}
 \appendixtocsubsection{C.3}{Validity checks}
 \appendixtocsection{D}{Context and self-report}
 \appendixtocsubsection{D.1}{User identity claims}

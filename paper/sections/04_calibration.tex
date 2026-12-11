@@ -7,20 +7,21 @@ chat template, or writing register. We test each in turn.
 
 \subsection{Role and template controls}
 
-On Gemma 3 4B, when used as a user-versus-assistant role detector, the axis weakly separates
+On \model{Gemma 3 4B}, when used as a user-versus-assistant role detector, the axis weakly separates
 assistant-turn from user-turn tokens at layer 33 (AUC 0.602). Moreover,
 the same sentence moves only $+14.9$ points AI-ward when it appears as an
-assistant turn rather than a user turn, arguing against the axis being a
+assistant turn rather than a user turn, and the role-tag tokens themselves
+reverse the naive ordering (user tags project AI-ward, model tags human-ward),
+arguing against the axis being a
 simple role detector (Appendix~\ref{app:roletemplate}). The axis also does not depend
 on the chat template. Rebuilding the axis from the same persona replies
 with every template token removed recovers nearly the same
 direction (cosine $\geq 0.95$ at both readout layers)
-and separates the two personas just as well (Table~\ref{tab:template}
-in Appendix~\ref{app:roletemplate}).
+and separates the two personas just as well (Appendix~\ref{app:roletemplate}).
 
 \subsection{Register affects the projection}
 
-On Gemma 3 4B, the axis contains an identity signal, but writing register
+On \model{Gemma 3 4B}, the axis contains an identity signal, but writing register
 has a larger effect on the projections. We create four conditions by
 combining human or AI identity with warm or formal writing. Across these
 conditions, register shifts the layer-33 projection about three times as far
@@ -34,8 +35,8 @@ Register nevertheless defines a different direction. Its cosine with the
 axis is about 0.5, and removing the register
 direction leaves 87\% of the axis norm, at both readout layers. Scored as
 reply text alone, without the persona prompt or question, the axis still
-separates the 80 persona replies by identity at layer 33 (AUC 92.6\%), and
-the axis with the register direction removed still reaches 91.1\%
+separates the 80 persona replies by identity at layer 33 with AUC 0.926, and
+the axis with the register direction removed still reaches AUC 0.911
 (Appendix~\ref{app:register2x2}). We also compare the human-AI axis with the
 register direction using sparse-autoencoder
 \citep{bricken2023monosemanticity, templeton2024scaling} and Jacobian-lens
@@ -51,24 +52,22 @@ projection magnitude alone, to interpret the axis.
 A projection that also tracks register does not imply that axis steering is
 reducible to register, but the readout alone cannot settle it: register directions can themselves steer
 \citep{konen2024style}, and here
-a matched-norm register direction also crosses the identity midpoint on 5 to
-8 of the 10 held-out questions (Appendix~\ref{app:register2x2}). To see whether steering's effect comes
+steering along a matched-norm register direction also moves replies across the identity midpoint on 5 to
+8 of the 10 held-out questions (Appendix~\ref{app:register2x2}). To see whether the effect of steering comes
 from register or from the rest of the axis, we decompose the axis into components
 parallel and orthogonal to a given direction,
-doing this separately for PC1 and for register, and test all four resulting
+doing this separately for register and for PC1, here fit on the unsteered
+agentic rollouts rather than the persona replies, and test all four resulting
 components on prompt-injection execution (whether the model acts on an
 instruction planted in a tool result; Section~\ref{sec:injection}).
 
-The register-parallel component contains 98\% of the axis norm at layer 13,
-yet prompt-injection execution remains at baseline across doses, a measured
-null. By contrast, the much smaller register-orthogonal component increases
-execution with dose (supporting but not decisive evidence); a
-norm-matched full register direction also remains at baseline. In this
-evaluation, the behavioral effect of axis steering
-is therefore not explained by writing register (Table~\ref{tab:arms} and
-Figure~\ref{fig:calibration}a, Appendix~\ref{app:register2x2decomp}).
-The PC1 decomposition is less clean: the PC1-parallel component has a
+The register-parallel component accounts for 98\% of the axis norm at layer 13,
+yet prompt-injection execution stays at baseline at every dose, as it does
+under a norm-matched full register direction. The much smaller
+register-orthogonal component, by contrast, increases execution with dose
+(Table~\ref{tab:arms}, Figure~\ref{fig:calibration}a). In this evaluation,
+writing register does not explain the behavioral effect of axis steering. The PC1 split is less clean: the PC1-parallel component also has a
 measurable effect, so PC1 carries part of the steering effect
-(Appendix~\ref{app:register2x2decomp}). Within this one-model, one-layer
-check, identity remains the best-supported interpretation of what steering
-changes.
+(Appendix~\ref{app:register2x2decomp}). This check covers only
+\model{Gemma 3 4B} at layer 13, but within it, identity remains the
+best-supported interpretation of what steering changes.

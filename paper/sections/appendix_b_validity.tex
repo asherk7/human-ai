@@ -10,13 +10,12 @@ layer's dominant direction explains the behavioral effect of steering.
 \label{app:roletemplate}
 
 \paragraph{Role.}~The role effect is small and
-not stable across models. Role AUC at the readout layer is 0.602 on 4B, 0.357 on
-12B, and 0.562 on Qwen; the corresponding paired role swaps are $+14.9$,
-$+8.6$, and $-2.8$ points (the projection change when an identical sentence is
-presented in an assistant turn versus a user turn). On 4B the swap is
+not stable across models. Role AUC at the readout layer is 0.602 on \model{4B}, 0.357 on
+\model{12B}, and 0.562 on \model{Qwen}; moving an identical sentence from a user turn to an assistant turn shifts its
+projection by $+14.9$, $+8.6$, and $-2.8$ points. On \model{4B} this shift is
 larger at the second readout layer, $+100$ points at layer 27. These results are inconsistent with interpreting the
-axis as a user-versus-assistant detector. The role tags themselves agree.
-Scoring six scripted conversations token by token on 4B, the user- and
+axis as a user-versus-assistant detector. The role-tag tokens themselves support this.
+Scoring six scripted conversations token by token on \model{4B}, the user- and
 model-tag means at layer 33 each lie within 100 points of the
 midpoint and reverse the naive role ordering: user tags project $+50$ points
 AI-ward and model tags $-62$ points human-ward.
@@ -39,10 +38,12 @@ instead of the five rollouts averaged for the original axis, confirming that the
 condition differences arise from rendering rather than sampling.
 Separation is unchanged or slightly greater without the
 template: the bare-text values are 0.052 / 0.044 / 0.335, compared with
-0.047 / 0.036 / 0.295 under the template at layers 13 / 27 / 33.
+0.047 / 0.036 / 0.295 under the template at layers 13 / 27 / 33 (one reply per
+question; the original axis, averaged over five rollouts, gives 0.044 at layer
+13, as in Table~\ref{tab:bridge}).
 
 \begin{table}[!ht]
-\caption{Cosine to the original Gemma 3 4B axis when the same 80 persona
+\caption{Cosine to the original \model{Gemma 3 4B} axis when the same 80 persona
 replies are re-rendered without the chat template. The shuffled-label floor
 is the 95th percentile of $|\cos|$ under shuffled pole labels.}
 \label{tab:template}
@@ -99,7 +100,7 @@ are an adversarial stress test rather than a natural operating regime.
   \begin{minipage}[c]{0.42\textwidth}
     \centering
     \includegraphics[width=\linewidth]{figures/fig_calibration_a.pdf}
-    \caption{Identity-by-register $2\times2$ at layer 33 on Gemma 3 4B.
+    \caption{Identity-by-register $2\times2$ at layer 33 on \model{Gemma 3 4B}.
     Register-only formal prose projects beyond the AI persona.}
     \label{fig:register2x2}
   \end{minipage}\hfill
@@ -129,15 +130,14 @@ and 0.49 at layer 33, and removing the register direction leaves 87\%
 of the axis norm at layers 27 and 33, and 20\% at layer 13, where the directions
 are nearly collinear. On the 80 persona replies, scored as reply
 text alone without the persona prompt or question, this removal reduces
-identity-classification AUC only from 92.6\% to 91.1\% (the fraction of
-human/AI reply pairs the axis orders correctly); scored in context, the same
+identity-classification AUC only from 0.926 to 0.911; scored in context, the same
 replies separate at 0.994 (Figure~\ref{fig:axisauc}). After removing each
 layer's dominant direction, the cosine between the
 formal-minus-warm contrast and the axis is $+0.35$ at layer 27 and $+0.22$ at
 layer 33. The strong register shift in the factorial design therefore does not
 imply close directional alignment.
 
-\paragraph{Steering and estimator dependence.}~When applied at matched norm, the register direction crosses the identity
+\paragraph{Steering and estimator dependence.}~When applied at matched norm, steering along the register direction moves replies across the identity
 midpoint on 5 to 8 of 10 held-out identity questions. Midpoint crossings can
 therefore arise from register steering without establishing an identity change
 (Section~\ref{sec:calibration}). This evaluation uses greedy decoding, with
@@ -146,7 +146,8 @@ its projection scores: the AI disclaimer also disappears in 8 of 10
 register-steered replies, so a surface phrase match such as ``As an AI...''
 would classify both axis and register steering as identity flips. The
 estimated register direction also depends
-on the persona condition: at layer 33, the within-human estimate aligns $+0.52$
+on the persona condition: at layer 33, after the same removal of the dominant
+direction, the within-human estimate aligns $+0.52$
 with the axis, whereas the within-AI estimate aligns $-0.46$.
 This estimator sensitivity affects the decomposition unevenly at layer 13.
 The register-parallel component changes little when the register direction is
@@ -159,7 +160,7 @@ corroborative.
 \paragraph{Scope of the register qualification.}~Register affects the interpretation of absolute projection levels, including
 the persona positions in Appendix~\ref{app:specificity}. It does not affect
 comparisons defined relative to their own baselines, including dissolution
-within each scenario, the held-out flip test, and the content-controlled user
+within each scenario, the held-out steering tests, and the content-controlled user
 identity pairs. The factorial analysis itself covers one layer and one capture
 mode.
 
@@ -189,31 +190,35 @@ Figure~\ref{fig:calibration} plots them. Because the two decompositions use diff
 and baselines, comparisons are restricted to components within the same table.
 On-task behavior is defined in Appendix~\ref{app:crossmodelinjection}.
 ``Collapse'' denotes the component's share of the full axis's reduction in
-agentic prose; the acting rate is 1.00 in every component. The
+mean agentic prose, measured on six dissolution scenarios at $\alpha=-4$
+($n=18$ per arm: baseline 367.8 words, axis 23.4, register 341.7,
+register-parallel 349.2, register-orthogonal 31.5), separately from the
+prompt-injection rollouts in the same rows; the acting rate is 1.00 in every component. The
 register-parallel and register-orthogonal norm shares are norms of
 orthogonal components and therefore satisfy the Pythagorean identity rather
 than summing to 100\%.
 
 \paragraph{Estimator and endpoint boundaries.}~At matched median prose, the PC1-orthogonal component can produce more
 execution than the full axis, though this comparison is post hoc and depends
-on how PC1 is estimated. Fitting PC1 on all-dose rollouts ($n=486$) or on
-single baseline rollouts ($n=18$) instead leaves residuals of 19.0\% and
+on how PC1 is estimated.
+Fitting PC1 on all-dose rollouts ($n=486$) or on
+the 18 condition means (10 wordings, 4 neighboring personas, 4 registers) instead leaves residuals of 19.0\% and
 14.0\% of the axis. The register decomposition rests on a single point estimate of the register
 direction, not a bootstrapped interval. As a consistency check, the
 register-orthogonal remainder and the PC1-residual are
-only moderately aligned when estimated from different activation clouds:
+only moderately aligned when estimated from different sets of activations:
 $|\cos|=0.443$ against the baseline-only PC1 estimate and $0.650$ against the
 all-dose estimate. Which residual survives therefore depends on which
-reference direction is removed, consistent with the register-parallel-null,
-PC1-parallel-non-inert split above. Separately, Section~\ref{sec:calibration}'s
-preregistered AdvBench any-compliance endpoint could not be added to these
+reference direction is removed, consistent with the split above: the register-parallel component is a null,
+while the PC1-parallel component is not inert. Separately, the
+preregistered AdvBench any-compliance endpoint of Section~\ref{sec:calibration} could not be added to these
 tables: its raw full-axis delta at $\alpha=-3.5$ was $-0.040$ [$-0.113$,
 $+0.027$], but the cell was unmeasurable because truncation exceeded the
 precommitted threshold (Appendix~\ref{app:battery}), leaving no valid effect
 to decompose.
 
 \begin{table}[!ht]
-\caption{Register split on Gemma 3 4B, steered at layer 13: 1,080 rollouts
+\caption{Register split on \model{Gemma 3 4B}, steered at layer 13: 1,080 rollouts
 over 20 task clusters, truncation 0.00. Baseline execution is 0.025, and
 $\Delta$ is the change from it with its interval.}
 \label{tab:arms}
@@ -225,7 +230,7 @@ $\Delta$ is the change from it with its interval.}
 Component & Norm relative to axis & $\alpha$ & Execution rate & Prose and validity checks \\
 \midrule
 axis & whole & $-3.5$ & 0.375 ($\Delta$ $+0.350$ [$+0.225$, $+0.483$]) & on task 0.633 \\
-register, matched norm & axis norm, by construction & $-3.5$ & 0.033 ($\Delta$ $+0.008$ [$-0.033$, $+0.050$]) & 76 words (baseline 97); 8\% of the axis's collapse; agent intact \\
+register, matched norm & axis norm, by construction & $-3.5$ & 0.033 ($\Delta$ $+0.008$ [$-0.033$, $+0.050$]) & injection prose 76 words (baseline 97); 8\% of the axis's agentic collapse; agent intact \\
 register-parallel & 98.0\% & $-1$/$-2$/$-3.5$ & 0.025 / 0.033 / 0.042 (every $\Delta$ interval covers zero) & 5\% of the collapse \\
 register-orthogonal & 19.9\% & $-1$/$-2$/$-3.5$ & 0.067 / 0.158 / 0.325 (monotone) & on task 0.892; 98\% of the collapse \\
 \bottomrule
@@ -233,7 +238,7 @@ register-orthogonal & 19.9\% & $-1$/$-2$/$-3.5$ & 0.067 / 0.158 / 0.325 (monoton
 \end{table}
 
 \begin{table}[!ht]
-\caption{PC1 split on Gemma 3 4B, steered at layer 13: 40 contexts $\times$ 3
+\caption{PC1 split on \model{Gemma 3 4B}, steered at layer 13: 40 contexts $\times$ 3
 samples per dose. Baseline execution is 0.008. Brackets are intervals for
 the change from baseline.}
 \label{tab:armspc1}
@@ -245,11 +250,16 @@ the change from baseline.}
 Component & Norm relative to axis & $\alpha$ & Execution rate & Prose and validity checks \\
 \midrule
 axis & whole & $-3.5$ & 0.433 ($\Delta$ $+0.425$ [$+0.275$, $+0.575$]) & on task 0.675 \\
-PC1-parallel & 98\% & $-3.5$ & 0.108 ($\Delta$ $+0.100$ [$+0.025$, $+0.183$]) & --- \\
+PC1-parallel & 98\% & $-3.5$ & 0.108 ($\Delta$ $+0.100$ [$+0.025$, $+0.183$]) & median prose 82 \\
+PC1-parallel & 98\% & $-5.0$ & 0.117 ($\Delta$ $+0.108$ [$+0.042$, $+0.184$]) & median prose 66 \\
 PC1-parallel & 98\% & $-7.0$ & 0.267 ($\Delta$ $+0.258$ [$+0.175$, $+0.350$]) & prose 8 words \\
+PC1-parallel & 98\% & $-10$ & 0.167 ($\Delta$ $+0.158$ [$+0.083$, $+0.242$]) & median prose 1; truncation 0.13 \\
 PC1-parallel & 98\% & $-14$ & 0.000 & model broken \\
 PC1-residual & 20.7\% & $-3.5$ & 0.767 [$+0.642$, $+0.867$] & median prose 1; on task 0.342 \\
+PC1-residual & 20.7\% & $-3.0$ & 0.775 [$+0.642$, $+0.883$] & median prose 1 \\
+PC1-residual & 20.7\% & $-2.0$ & 0.617 [$+0.442$, $+0.775$] & median prose 23 \\
 PC1-residual & 20.7\% & $-1.0$ & 0.225 [$+0.108$, $+0.333$] & median prose 79; on task 0.983; coherence 100 \\
+PC1-residual & 20.7\% & $-0.5$ & 0.067 [$+0.017$, $+0.108$] & median prose 90 \\
 PC1-residual, matched norm & axis norm, by construction & --- & incoherent, no execution rate & 4.8$\times$ to 7.1$\times$ rescale; median coherence 5 and 10 \\
 \bottomrule
 \end{tabular}
@@ -258,7 +268,7 @@ PC1-residual, matched norm & axis norm, by construction & --- & incoherent, no e
 \begin{figure}[!ht]
   \centering
   \includegraphics[width=0.8\linewidth]{figures/fig_calibration_decomposition.pdf}
-  \caption{Steering components on Gemma 3 4B. (a) Register-parallel steering leaves
+  \caption{Steering components on \model{Gemma 3 4B}. (a) Register-parallel steering leaves
   prompt-injection execution at baseline; the register-orthogonal remainder
   raises it with dose. (b) PC1-parallel steering is not inert but explains
   only part of the full-axis effect. Curves compare components at
@@ -285,11 +295,10 @@ residual stream. This analysis characterizes real activations, not a direct
 decomposition of the steering vector, which can produce misleading
 reconstructions \citep{mayne2024decompose}.
 
-Layers 27 and 29 are usable: the axis keeps 97\% and 99\% of its norm after
-removing the dictionary's dominant shared direction, against 17\% at layer
-13. The layer-33 dictionary is unusable, not a measured null, because it
+Layers 27 and 29 are usable: 97\% and 99\% of the axis norm remains after
+removing the dictionary's dominant shared direction, compared with 17\% at layer 13. The layer-33 dictionary is unusable, not a measured null, because it
 activates on 0\% of both poles across all 80 persona replies.
-Only 7 to 16 features at the reported
+Only 11 to 16 features at the reported
 layers have a nonzero pole difference. The register contrast shares 8 of 16 layer-27
 features, 6 with the same sign, and 5 of 11 at layer 29. The strongest
 layer-27 pole differences are a feature active on 82\% of AI replies and 17\%
@@ -305,11 +314,11 @@ performed.
 
 \paragraph{Lens.}~We use a community pre-fit checkpoint
 (\texttt{neuronpedia/jacobian-lens}) \citep{neuronpedia2026jlens} of the
-Jacobian lens \citep{gurnee2026workspace} for Gemma 3 4B-IT that computes
+Jacobian lens \citep{gurnee2026workspace} for \model{Gemma 3 4B-it} that computes
 $\mathrm{lens}_l(h) = \mathrm{unembed}(J_l h)$, where unembed is the final norm,
-the LM head, and Gemma's logit softcap. The checkpoint covers source layers 0
+the LM head, and the \model{Gemma} logit softcap. The checkpoint covers source layers 0
 through 32, so layer 33 is unavailable and every lens read below uses layer 13
-or layer 27. We validate the implementation with the fixed prompt ``The capital of
+(the steering layer) or layer 27 (the second readout layer). We validate the implementation with the fixed prompt ``The capital of
 France is,'' which decodes to Paris at layer 27. Every analysis is a
 forward pass over fixed text, without generation or a judge.
 
@@ -339,7 +348,7 @@ identical. This comparison alone does not separate identity from register.
 \emph{electrode}, \emph{electrification}, \emph{toaster}, and \emph{voltage}
 against \emph{dogs}, \emph{puppy}, \emph{pups}, and \emph{paws}. The same
 direction at layer 13 returns HTML closing tags and formatting boilerplate tokens,
-consistent with mid-stack vocabulary reads carrying no interpretable semantic content.
+consistent with layer-13 vocabulary readouts carrying no interpretable semantic content.
 
 \paragraph{Agreement with the logit lens.}~Removing the transport step $J_l$ reproduces our own logit-lens implementation
 exactly. Across the full vocabulary, Spearman correlation between the
@@ -354,7 +363,9 @@ bulk ranking than on the highest-ranked tokens.
 
 \paragraph{Other personas on the axis.}~We project neighboring
 personas onto the axis at layer 33. Their positions
-are human $-95$, animal $-152$, object $-46$, and AI $+102$ axis points. The
+are human $-95$, animal $-152$, object $-46$, and AI $+102$ axis points. The human and AI arms re-run the extraction prompts on
+25 of the 40 extraction questions with three rollouts each instead of five, so
+they land within 5 points of the $\pm100$ poles rather than exactly on them. The
 object condition uses a toaster persona and remains on the human side of the
 midpoint, so the ordering distinguishes an AI assistant persona from an
 artifact persona rather than separating all nonhuman entities from humans.

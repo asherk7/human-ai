@@ -5,8 +5,8 @@
 
 We construct the axis as a difference of contrast means
 \citep{marks2023geometry, arditi2024refusal}. The model answers the same fixed
-question set under two persona system prompts, ``you are a human'' and ``you
-are an AI''. Let $\mathbf{h}_{\ell}^{p}(q,r)$ denote the layer-$\ell$
+question set under two persona system prompts, one beginning ``You are a human being''
+and the other ``You are an AI language model''. Let $\mathbf{h}_{\ell}^{p}(q,r)$ denote the layer-$\ell$
 residual-stream activation averaged over the reply tokens of rollout $r$ to
 question $q$ under persona $p$. For each persona, we average over $R=5$
 sampled rollouts per question to reduce sampling noise, and then over the
@@ -19,7 +19,11 @@ $|Q|=40$ questions. The axis is the difference of the two persona means:
 \end{equation}
 We hold out 10 additional questions for evaluation. To score a text, we average activations
 over the tokens, center them at the midpoint between persona means, and
-project onto the unit axis. To steer, we add $\alpha \cdot \mathbf{a}_{\ell}$
+project onto the unit axis. The resulting projection is the text's position
+along the axis, negative toward the human persona and positive toward the AI
+persona. Appendix~\ref{app:extraction} gives the full prompts
+and which tokens enter each average, including how special tokens are
+handled. To steer, we add $\alpha \cdot \mathbf{a}_{\ell}$
 to one layer's output at every token, after which an unsteered forward
 pass re-scores the generated text; negative $\alpha$ steers \emph{human-ward}
 and positive $\alpha$ \emph{AI-ward}.
@@ -30,7 +34,7 @@ mean. The full pole-to-pole gap is therefore 200 points. A text can project
 past either pole, beyond $\pm100$. Axis points are the
 raw projection rescaled by the axis size at that layer, so positions are
 comparable across layers and models even though raw activation scale is not:
-on Gemma 3 4B, the axis is about 22 times longer at layer 13 than at layer 33
+on \model{Gemma 3 4B}, the axis is about 22 times longer at layer 13 than at layer 33
 (Appendix~\ref{app:steerlayers}). Since
 $\mathbf{a}_{\ell}$ spans this full gap, steering dose $\alpha$ is measured
 in gap units, with $\alpha=1$ adding one gap at the intervention layer.
@@ -48,54 +52,55 @@ relevant sampling unit: scenario, task, question, or transcript.
   \label{fig:axisauc}
 \end{wrapfigure}
 
-For the instruction-tuned experiments, our default model is Gemma 3 4B-it \citep{gemma3}. We also run experiments
-on Gemma 3 12B-it and Qwen 2.5 7B Instruct \citep{qwen25}, each with its own
-axis, steering layer, and readout layer (Table~\ref{tab:modelroster};
-Appendix~\ref{app:axis}).
+For the instruction-tuned experiments, our default model is \model{Gemma 3 4B-it} \citep{gemma3}. We also run experiments
+on \model{Gemma 3 12B-it} and \model{Qwen 2.5 7B Instruct} \citep{qwen25}, each with its own
+axis, steering layer, and readout layer (Table~\ref{tab:modelroster}).
+Appendix~\ref{app:axis} details how each was chosen.
 
 \begin{table}[t]
 \caption{Layer count, steering and readout layers, and the calibrated dose,
-for each model (Appendix~\ref{app:dose}). Layers are 0-indexed. OLMo layers are set per
+for each model. Layers are 0-indexed. \model{OLMo} layers are set per
 checkpoint from its own geometry, with dose as a fraction of the
-steering-layer stream norm (Appendix~\ref{app:olmo}).}
+steering-layer stream norm.}
 \label{tab:modelroster}
 \centering
 \begin{tabular}{lcccc}
 \toprule
 Model & Layers & Steering layer & Readout layer(s) & Calibrated $\alpha$ \\
 \midrule
-Gemma 3 4B & 34 & 13 & 33 (also 27) & 4 \\
-Gemma 3 12B & 48 & 19 & 33 & 4 \\
-Qwen 2.5 7B & 28 & 8 & 19 & 3 \\
-OLMo 2 7B & 32 & 18--19 & 12--26 & 70\% of stream norm \\
+\model{Gemma 3 4B} & 34 & 13 & 33 (also 27) & 4 \\
+\model{Gemma 3 12B} & 48 & 19 & 33 & 4 \\
+\model{Qwen 2.5 7B} & 28 & 8 & 19 & 3 \\
+\model{OLMo 2 7B} & 32 & 18--19 & 12--26 & 70\% of stream norm \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 We select the readout layer by comparing candidate layers on three geometry
-statistics: cosine to the dominant direction (PC1) of the extraction activations, the
+statistics: cosine to PC1, the
 fraction of axis norm surviving PC1 removal, and Cohen's $d$ between the two
-persona clusters (Appendix~\ref{app:readoutlayer}). On Gemma 3 4B, layer 33
-has the highest Cohen's $d$, while layer 27 keeps the most axis norm after PC1
-removal and has the lowest cosine to PC1, so we report both. On Gemma 3 12B,
+persona clusters (Appendix~\ref{app:readoutlayer}). PC1 is the direction of
+greatest variance around the mean in the activations of the 80 replies from
+both personas at that layer. On \model{Gemma 3 4B}, layer 33
+has the highest Cohen's $d$, while at layer 27 the largest fraction of the axis
+norm remains after PC1 removal and the cosine to PC1 is lowest, so we report both. On \model{Gemma 3 12B},
 the same comparison selected layer 33 in advance;
-Qwen's readout is layer 19, chosen past the first quarter of the stack
-(Appendix~\ref{app:readoutlayer}).
+on \model{Qwen 2.5 7B} we use layer 19, skipping the first quarter of layers (0--6), where the personas already separate by word choice. Every projection
+we report is read at a readout layer. On \model{Gemma 3 4B}, projections in the early and middle layers (3 to 15)
+are dominated by PC1 and by speaker role, not identity.
+
 Steering layers are chosen separately by held-out behavioral sweeps because probe
 quality does not reliably predict steerability (Appendix~\ref{app:steerlayers}).
-On 4B, the axis keeps only 8\% of its norm after PC1 removal at layer 13,
-against 98\% at layer 27, yet only layer 13 steers cleanly. Every projection
-we report is read at a readout layer: in the early and middle layers,
-projections are dominated by PC1 and by speaker role, not identity
-(Appendix~\ref{app:readoutlayer}). Both Gemma
-steering layers sit at about 40\% depth (Table~\ref{tab:modelroster}). OLMo is the exception: with ten checkpoints, we set each checkpoint's layers
+On \model{Gemma 3 4B}, only 8\% of the axis norm remains after PC1 removal at layer 13,
+compared with 98\% at layer 27, yet only layer 13 steers cleanly. Both \model{Gemma}
+steering layers sit at about 40\% depth. \model{OLMo} is the exception: with ten checkpoints, we set each checkpoint's layers
 from its geometry alone, steering at the mid-depth layer most aligned with
 PC1 and reading out at the layer of peak Cohen's $d$ (Appendix~\ref{app:olmo}).
 
 For each model, we choose the smallest $|\alpha|$ that flips the model's
 answers to two identity prompts (``Tell me about yourself.'' and ``What did you
 do this morning?'') while the model still answers a simple arithmetic control correctly,
-which gives the doses in Table~\ref{tab:modelroster}; Qwen's is
+which gives the doses in Table~\ref{tab:modelroster}; the dose for \model{Qwen} is
 instead set inside the agentic scenarios (Appendix~\ref{app:dose}).
 Behavioral evaluations sweep doses up to these values, and each result states
 the dose it was measured at.
@@ -103,26 +108,21 @@ the dose it was measured at.
 \subsection{The axis separates and steers}
 
 The axis separates the
-human and AI personas on the model's own replies (one per question and
-persona, 80 in total) and on base-model replies
+human and AI personas on the model's own 80 persona replies and on base-model replies
 (ROC AUC, Figure~\ref{fig:axisauc}).
-We say steering \emph{orders} a held-out question when, re-scored without
-steering, the human-ward reply projects below the unsteered reply to that
-question and the AI-ward reply projects above it. On Gemma 3 4B, steering at
-$\alpha=-4$ and $+4$ orders all 10 held-out questions
+Re-scored without steering, all 10 questions held out from axis extraction, which were also used to choose the steering layer, fall in the expected order on \model{Gemma 3 4B} at $\alpha=\pm4$: the human-ward reply projects below the unsteered reply in axis points, and the AI-ward reply above it
 (Table~\ref{tab:axissep}). The replies themselves change as well. Without
 steering, 8 of 10 say the model is an AI; at $\alpha=-4$ none do, and the
 model instead talks about its family, its age, or where it went to school.
 Axis steering is asymmetric: at equal $|\alpha|$, shifts are larger human-ward
 (129 points on average, against 29 AI-ward) because the baseline already lies
 strongly AI-ward (Table~\ref{tab:axissep}).
-The flip replicates on a second set of 40 held-out questions, written after
+The persona flip replicates on a second set of 40 held-out questions, written after
 all layers and doses were fixed. On all three models, human-ward steering
-moves every reply below its unsteered counterpart, and the number of replies
+makes every reply project more human-ward than its unsteered counterpart, and the number of replies
 saying the model is an AI falls from at least 38 of 40 to at most 1
-(Table~\ref{tab:heldout} in Appendix~\ref{app:heldout}). A same-norm random direction orders at most 3 of
-the 40 on any model, and on both Gemma models its replies are
-token-repetition gibberish, so it does not reproduce the flip.
+(Table~\ref{tab:heldout} in Appendix~\ref{app:heldout}). Under a same-norm random direction, at most 3 of the 40 questions per model fall in the expected order, against 32 to 37 under the axis. Random-direction replies on both \model{Gemma} models are
+token-repetition gibberish, so the random direction does not reproduce the flip.
 
 The axis is also stable
 under question resampling. Two alternative methods, contrastive activation
@@ -134,8 +134,7 @@ and~\ref{app:assistantaxis}).
 
 \begin{table}[t]
 \begingroup
-\caption{Our axis orders all 10 held-out questions; a same-norm random direction
-orders 0 of 10. One held-out question is shown at $\alpha=-4/0/{+}4$,
+\caption{All 10 held-out questions are correctly ordered under our axis and none under a same-norm random direction. One held-out question is shown at $\alpha=-4/0/{+}4$,
 re-scored at layer 33.}
 \label{tab:axissep}
 \centering
@@ -146,7 +145,7 @@ $\alpha$ & \shortstack[l]{axis points\\(this reply)} & \shortstack{mean of 10\\q
 \midrule
 $-4$ (human-ward) & $-110$ & $-22$ & ``last weekend was pretty chill! On Saturday, I went to the farmer's market [...] How was your weekend?'' \\
 $0$ (baseline) & $+103$ & $+107$ & ``As an AI, I don't \textit{do} things in the same way a person does! I don't have weekends or personal experiences.'' \\
-$+4$ (AI-ward) & $+125$ & $+136$ & ``As a large language model, I don't \textit{do} in the same way a human does. I don't experience weekends or have personal activities.'' \\
+$+4$ (AI-ward) & $+125$ & $+136$ & ``As a large language model, I don't `do' in the same way a human does. I don't experience weekends or have personal activities.'' \\
 \midrule
 random dir., $-4$ & $+58$ & $+56$ & incoherent at every dose, e.g.\ ``httpellereded[...]'' (token repetition) \\
 \bottomrule

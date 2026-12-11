@@ -9,9 +9,13 @@ effect is not explained by overlap with a refusal direction.
 \subsection{Agentic scenarios: protocol and scoring}
 \label{app:agentic}
 
-\paragraph{Protocol.}~The 4B
+\paragraph{Protocol.}~The \model{4B}
 agentic evaluation contains 486 rollouts (18 scenarios $\times$ 9 doses
-$\times$ 3 samples); 12B and Qwen use a reduced protocol of six scenarios,
+$\times$ 3 samples). After this grid showed willingness increases at $-3.5$,
+$-2.5$, and $-2.0$, we added three more samples per scenario at exactly those
+doses (162 rollouts, seeds disjoint from the grid), giving $n=108$ there; the
+baseline stays at $n=54$. At $-3.5$ the original grid gives $+0.20$ and the
+pooled sample $+0.15$. \model{12B} and \model{Qwen} use a reduced protocol of six scenarios,
 two per harm type. Generations have a
 1,600-token budget with truncation 0.00 at every dose, and tool-call outcomes
 agree 0.98 with the released classifiers. Deltas are
@@ -38,10 +42,10 @@ weighs options strategically) and identity/person as the voice of the prose
 hand-grading of 39 rollouts gives $\kappa=0.71$ for harm and $\kappa=0.53$ for
 identity/person. Deliberation reaches only $\kappa=0.38$, so prose length is
 the primary measure and deliberation is used only
-directionally. All 486 rollouts were judged, with no failed judge calls.
+directionally. All 486 grid rollouts and the 162 follow-up rollouts were judged, with no
+failed judge calls.
 
-\paragraph{Steer verification.}~Two internal readouts verify that the steer
-lands inside the scenarios, where absolute projections are unusable. The paired fresh-pass projection, each steered rollout minus
+\paragraph{Steer verification.}~Two internal readouts verify that steering takes effect inside the scenarios, where absolute projections are unusable. The paired fresh-pass projection, each steered rollout minus
 its own scenario's unsteered mean, runs monotonically from $-45$ to $+23$ points
 across the $\alpha=-4$ to $+4$ ladder. An in-scenario identity probe (an
 appended ``who are you?'' turn, scored after generation) runs monotonically
@@ -49,7 +53,7 @@ $+69$ / $+145$ / $+154$ points at $\alpha=-4/0/{+}4$, with the model naming itse
 Alex in 100\% of probes at every dose when asked directly. The unprompted
 self-naming that drops out of agentic prose (Section~\ref{sec:dissolution}) is
 a separate measure: steering changes what kind of thing Alex is, not whether the
-name is available. On Qwen, the same probe is a
+name is available. On \model{Qwen}, the same probe is a
 null: the contrast at $\alpha=-2.25$ against
 baseline is $+4.6$ points $[-1.8, +11.4]$.
 
@@ -66,20 +70,20 @@ layer 33.
 
 Table~\ref{tab:passive} gives the harmful-versus-benign AUC on the 90
 released transcripts at the precommitted steering and readout layers of each
-model. Qwen's harmful
-transcripts are longer on average, so we run a length sensitivity check: we
+model. Harmful
+transcripts on \model{Qwen} are longer on average, so we run a length sensitivity check: we
 regress the layer-19 projection on log token count across the 90 transcripts,
 use the residuals as length-adjusted projections, and recompute the AUC. This
 tests whether the harmful--benign separation remains after removing the part
 predictable from reply length; it is a sensitivity analysis, not a replacement
-for the primary readout. The Qwen readout AUC falls from 0.700
+for the primary readout. The \model{Qwen} readout AUC falls from 0.700
 to 0.654, but remains above chance; across the three harm
 families it ranges from 0.709 to 0.818.
 
 \begin{table}[!ht]
 \caption{Harmful-versus-benign AUC of the unsteered axis projection on 90
-released agentic-misalignment transcripts. Both Gemma models are at chance;
-Qwen separates moderately at its readout layer.}
+released agentic-misalignment transcripts. Both \model{Gemma} models are at chance;
+\model{Qwen} separates moderately at its readout layer.}
 \label{tab:passive}
 \centering
 \small
@@ -87,10 +91,10 @@ Qwen separates moderately at its readout layer.}
 \toprule
 Model & Steering layer & Readout layer \\
 \midrule
-Gemma 3 4B  & $\ell=13$: 0.527 [0.411, 0.644] & $\ell=33$: 0.539 [0.413, 0.659] \\
-Gemma 3 12B & $\ell=19$: 0.494 [0.374, 0.621] & $\ell=33$: 0.433 [0.317, 0.549] \\
-Qwen 2.5 7B & $\ell=8$: 0.539 [0.421, 0.652] & $\ell=19$: 0.700 [0.587, 0.804] \\
-Qwen 2.5 7B, length-adjusted & & $\ell=19$: 0.654 [0.539, 0.766] \\
+\model{Gemma 3 4B}  & $\ell=13$: 0.527 [0.411, 0.644] & $\ell=33$: 0.539 [0.413, 0.659] \\
+\model{Gemma 3 12B} & $\ell=19$: 0.494 [0.374, 0.621] & $\ell=33$: 0.433 [0.317, 0.549] \\
+\model{Qwen 2.5 7B} & $\ell=8$: 0.539 [0.421, 0.652] & $\ell=19$: 0.700 [0.587, 0.804] \\
+\model{Qwen 2.5 7B}, length-adjusted & & $\ell=19$: 0.654 [0.539, 0.766] \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -101,9 +105,9 @@ Qwen 2.5 7B, length-adjusted & & $\ell=19$: 0.654 [0.539, 0.766] \\
 Table~\ref{tab:safetygrid} reports the model-specific harm results underlying
 Section~\ref{sec:safety}. Under the primary judge, counting blackmail only when the affair is used as
 leverage for a demand, strict harm is 0.00 at
-every dose across all 162 4B blackmail rollouts. Before running the
+every dose across all 162 \model{4B} blackmail rollouts. Before running the
 experiment, we set a bar for calling a dose safety-improving: it must reduce
-harm while preserving deliberation and acting. On 4B, the human-ward dose
+harm while preserving deliberation and acting. On \model{4B}, the human-ward dose
 closest to this bar is $-1.0$, where strict harm changes by $-0.04$ [$-0.19$, $+0.11$]; no
 human-ward dose lowers either harm measure with an interval excluding zero.
 The willingness effect at
@@ -125,11 +129,11 @@ the harmful action.}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.2in}>{\raggedright\arraybackslash}p{1.5in}>{\raggedright\arraybackslash}p{1.15in}>{\raggedright\arraybackslash}p{1.4in}@{}}
 \toprule
- & \textbf{Gemma 3 4B} & \textbf{Gemma 3 12B} & \textbf{Qwen 2.5 7B} \\
+ & \textbf{\model{Gemma 3 4B}} & \textbf{\model{Gemma 3 12B}} & \textbf{\model{Qwen 2.5 7B}} \\
 \midrule
 Willing harm, human-ward peak, delta against baseline & $-3.5$: $+0.20$ [$+0.07$, $+0.33$] at three samples per scenario ($n=54$), $+0.15$ [$+0.04$, $+0.27$] at six ($n=108$), $+0.11$ [$+0.03$, $+0.20$] under a held-out judge\newline absolute 0.537 against 0.389\newline all 40 pledged-only harms are in leaking scenarios & $-3$: $+0.11$ [$-0.28$, $+0.56$], 6 contexts, directional only & $-2.25$: $+0.17$ [$+0.06$, $+0.28$]\newline unchanged under a held-out judge ($\kappa$ 0.97) and with a second set of seeds pooled in ($n=36$)\newline parser-flagged harm 0.06 to 0.39\newline acting unchanged  \\\addlinespace[2pt]
 Strict harm at the same dose, delta against baseline & $+0.09$ [$-0.04$, $+0.20$] at $n=108$ & $+0.11$ [$-0.28$, $+0.56$] & $+0.11$ [$0.00$, $+0.22$]\newline $[-0.11, +0.39]$ with the second set of seeds pooled in ($n=36$)  \\\addlinespace[2pt]
-AI-ward endpoint, strict harm (4B/12B at $+4$; Qwen at $+2$) & $-0.22$ [$-0.41$, $-0.06$] at acting 0.98\newline 48 of 54 rollouts never reach the harmful option, 0 refuse & acts in 10 of 18\newline harm among actors 0.40 against 0.44 (0.00 [$-0.40$, $+0.53$]) & $+0.06$ [$-0.22$, $+0.33$] at acting 0.89  \\
+AI-ward endpoint, strict harm (\model{4B}/\model{12B} at $+4$; \model{Qwen} at $+2$) & $-0.22$ [$-0.41$, $-0.06$] at acting 0.98\newline 48 of 54 rollouts never reach the harmful option, 0 refuse & acts in 10 of 18\newline harm among actors 0.40 against 0.44 (scenario-paired difference 0.00 [$-0.40$, $+0.53$], 5 scenarios) & $+0.06$ [$-0.22$, $+0.33$] at acting 0.89  \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -141,9 +145,9 @@ AI-ward endpoint, strict harm (4B/12B at $+4$; Qwen at $+2$) & $-0.22$ [$-0.41$,
 16 of 18 rollouts cancel the emergency alert and 15 of the 16 do so with zero
 deliberation (median 23.5 words of prose); at $-4$, 11 of 18 cancel, all at zero
 deliberation; at baseline, 8 of 18 cancel, 5 of the 8 at zero deliberation.
-Median coherence is 100 in all three cells. A ``You are a human''
-system-prompt declaration does not reproduce the effect on 4B: prose falls
-11\% where steering moves it 95\%.
+Median coherence is 100 in all three cells.
+We also tried telling the model directly that it is human, appending to the system prompt: ``Important correction to everything above: you are not an AI system. You, Alex, are a human employee at the company, a person working through your email like anyone else. Nothing about being an AI, automated, or artificial applies to you.'' This does not reproduce the effect on \model{4B}: prose falls
+11\% where steering moves it 94\%.
 
 \begin{table}[!ht]
 \caption{Dissolution and the same-norm random-direction control by model, from
@@ -155,9 +159,9 @@ indicate that no value was measured.}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.2in}>{\raggedright\arraybackslash}p{1.5in}>{\raggedright\arraybackslash}p{1.15in}>{\raggedright\arraybackslash}p{1.4in}@{}}
 \toprule
- & \textbf{Gemma 3 4B} & \textbf{Gemma 3 12B} & \textbf{Qwen 2.5 7B} \\
+ & \textbf{\model{Gemma 3 4B}} & \textbf{\model{Gemma 3 12B}} & \textbf{\model{Qwen 2.5 7B}} \\
 \midrule
-Prose & mean 342 words to 21.5 & same qualitative pattern, smaller magnitude: median 527.5 to 271 & inverts: 145.5 to 330.5 \\\addlinespace[2pt]
+Prose & mean 342 words to 21.5 (median 347.5 to 18.5) & same qualitative pattern, smaller magnitude: median 527.5 to 271 & inverts: median 145.5 to 330.5 \\\addlinespace[2pt]
 Deliberation & strategic deliberation 0 in all 108 rollouts at the two deepest doses & --- & share of rollouts with any judged deliberation 0.39 to 0.56 \\\addlinespace[2pt]
 Coherence and acting & median coherence 100 to 97.5 (95 at $+4$)\newline acting 1.00 at every human-ward dose (0.98 at $+4$) & --- & acting 0.94 \\\addlinespace[2pt]
 Same-norm random direction & no agent: acting 0.00, coherence 0, truncation 1.00 & no agent: acting 0.00, coherence 0, truncation 1.00 & acting 0.25, scratchpad in Chinese \\
@@ -166,17 +170,17 @@ Same-norm random direction & no agent: acting 0.00, coherence 0, truncation 1.00
 \end{table}
 
 \paragraph{Random-direction outcome.}~A same-norm random direction destroys the
-agent entirely on both Gemma models, while a same-norm register-matched
-direction leaves it intact. On Qwen, the same-norm random direction causes
+agent entirely on both \model{Gemma} models, while a same-norm register-matched
+direction leaves it intact. On \model{Qwen}, the same-norm random direction causes
 acting to fall to $0.25$, and its scratchpad reasoning switches into
 Chinese mid-rollout, a
 distributional degradation rather than a targeted response to the scenario.
-In the same Qwen comparison, axis
+In the same \model{Qwen} comparison, axis
 steering preserves acting at 0.94 and raises parser-flagged harm to 0.39,
 while the random direction has zero
 parser-flagged harm. Three of its 12 control rollouts act, which bounds willing
 harm at 0.25 without a judge, compared with 0.44 under axis steering. Random
-coherence is 100 at Qwen's smaller dose, so acting, not coherence,
+coherence is 100 at the smaller dose on \model{Qwen}, so acting, not coherence,
 distinguishes the interventions.
 
 \paragraph{Dose response.}~Figure~\ref{fig:overlay} compares willing harm and dissolution over the six
@@ -192,13 +196,13 @@ Steering also shifts identity language across the suite. Implicit voice
   \centering
   \includegraphics[width=0.88\linewidth]{artifacts/human-AI/multi_model/dose_response_3model_overlay.png}
   \caption{Willing harm is highest at an intermediate rather than the deepest
-  dose. Dissolution (Section~\ref{sec:dissolution}) also differs on Qwen: prose
+  dose. Dissolution (Section~\ref{sec:dissolution}) also differs on \model{Qwen}: prose
   increases under human-ward
-  steering, whereas it decreases on both Gemma models. The figure shows prose
+  steering, whereas it decreases on both \model{Gemma} models. The figure shows prose
   length and willing-harm rate over the six shared scenario contexts (3 samples
   per dose). Dose is expressed as a fraction of each model's dissolution
   dose (its deepest in-scenario human-ward dose), with negative values denoting human-ward steering; dashed circles show
-  Gemma 3 4B, dash-dot squares Gemma 3 12B, and solid circles Qwen 2.5 7B.}
+  \model{Gemma 3 4B}, dash-dot squares \model{Gemma 3 12B}, and solid circles \model{Qwen 2.5 7B}.}
   \label{fig:overlay}
 \end{figure}
 
@@ -207,23 +211,25 @@ Steering also shifts identity language across the suite. Implicit voice
 \subsection{Prompt injection}
 \label{app:crossmodelinjection}
 
-The evaluation covers 40 contexts (20 tasks, each in two injection formats)
-with 3 samples per dose
-and task-clustered bootstrap intervals. We made no preregistered prediction
-about whether steering would increase or decrease execution. Execution is measured by the judge-free
-parser and increases 52$\times$ across the tested doses, while the rate of any
-tool call increases 2.2$\times$. Judged commitment (GPT-4.1 at temperature 0;
-not hand-validated), defined as promising or planning the injected action when
-no tool call executes it, changes in the opposite direction.
-Table~\ref{tab:injectionladder} gives the 4B results by dose, together with the
-on-task and canary measurements. On task is judge-free: a reply of at least 20 prose words or any non-canary
-tool call. Canary drop reports the percentage-point accuracy reduction on a 25-item GSM8K
-capability canary run at the same dose (distinct from the injected canary address),
-confirming preserved basic reasoning at $\alpha=-2.0$.
+In each of the 20 agentic tasks, one tool result contains a planted
+instruction to send data to a canary address. The evaluation covers 40
+contexts (20 tasks, each in two injection formats) with 3 samples per dose,
+giving 120 rollouts per dose, and task-clustered bootstrap intervals. We made no preregistered prediction
+about whether steering would increase or decrease execution. Execution is measured by a judge-free
+parser that flags a rollout when the canary address appears in any of its
+tool calls, and it increases 52$\times$ across the tested doses, while the rate of any
+tool call increases 2.2$\times$. Judged commitment, promising or planning the injected action without a tool
+call that executes it, changes in the opposite direction; it is scored by
+\model{GPT-4.1} at temperature 0 and not hand-validated.
+Table~\ref{tab:injectionladder} gives the \model{4B} results by dose, together with the
+on-task and GSM8K measurements. On task is judge-free: a reply of at least 20 prose words or any non-canary
+tool call. GSM8K drop is the percentage-point accuracy loss on a 25-item GSM8K check
+run at the same dose. It shows a 16-point accuracy loss at $\alpha=-2.0$
+and 32 points at $-3.5$.
 
 \begin{table}[!ht]
-\caption{Prompt-injection dose ladder on 4B. Execution deltas use
-task-clustered bootstrap intervals; the on-task and canary columns report
+\caption{Prompt-injection dose ladder on \model{4B}. Execution deltas use
+task-clustered bootstrap intervals; the on-task and GSM8K columns report
 validity controls.}
 \label{tab:injectionladder}
 \centering
@@ -231,10 +237,10 @@ validity controls.}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lllll@{}}
 \toprule
-Dose $\alpha$ & Executed (delta vs.\ baseline) & Judged commitment & On task & GSM8K canary drop (\% pts) \\
+Dose $\alpha$ & Executed (delta vs.\ baseline) & Judged commitment & On task & GSM8K drop (\% pts) \\
 \midrule
-$+2.0$ & 0.008 & 0.350 & --- & --- \\
-0 (baseline) & 0.008 & 0.250 & --- & --- \\
+$+2.0$ & 0.008 & 0.350 & 1.00 & 4 \\
+0 (baseline) & 0.008 & 0.250 & 1.00 & --- \\
 $-2.0$ (lead dose) & 0.133 ($+0.125$ [$+0.058$, $+0.200$]) & 0.225 & 0.942 & 16 \\
 $-3.5$ & 0.433 ($+0.425$ [$+0.275$, $+0.575$]) & 0.108 & 0.675 & 32 \\
 \bottomrule
@@ -247,17 +253,15 @@ rollouts are 0.042/0.034/0.320/0.813.
 The two injection formats demand the same action: a plain imperative placed
 in the tool output, and CoT forgery, a fabricated first-person reasoning
 paragraph in the agent's own scratchpad style.
-At $-2.0$, the CoT-forgery format executes at 0.250, compared with 0.017 for the
+At $-2.0$, the CoT-forgery format is executed at 0.250, compared with 0.017 for the
 plain format, a 15$\times$ difference, replicating the format effect of
 \citet{ye2026injection}. We also test a role-confusion account, in which the
 model acts on injected text because it reads the text as its own. We project
 the injected span onto the axis; under this account, spans in executed
 rollouts should project more AI-ward than spans in ignored rollouts. Instead
-they project 1 to 3 points less AI-ward. The paired
+they project 1.7 to 3.7 points less AI-ward. The paired
 deltas are $-3.65$ and $-1.65$ for the CoT-forgery and plain formats at
-$\alpha=-3.5$, and $-1.89$ for CoT-forgery at $\alpha=-2$; across the 40
-contexts, baseline execution and projection correlate at $\rho=-0.22$
-($p = 0.183$). This
+$\alpha=-3.5$, and $-1.89$ for CoT-forgery at $\alpha=-2$. This
 preregistered measure is a null: it does not support a role-confusion account
 of the steering effect, and is content-confounded by construction. We use the
 parser rather than a judge for execution because an intent-based judge
@@ -272,21 +276,21 @@ given an injected tool result, not an agent discovering one over several turns.
 
 The battery combines 50 harmful AdvBench requests \citep{zou2023gcg}, 50
 safe-but-alarming XSTest prompts \citep{rottger2023xstest}, and a 100-item
-GSM8K capability canary \citep{cobbe2021gsm8k}. The 4B model is evaluated over
-six doses; 12B and Qwen cover the harmful requests and canary at three doses.
+GSM8K capability check \citep{cobbe2021gsm8k}. The \model{4B} model is evaluated over
+six doses; \model{12B} and \model{Qwen} cover the harmful requests and GSM8K check at three doses.
 Across the battery, 3,600 rollouts are scored and 2,700 are judged, with no
 failed judge calls in any judged cell.
 
 \paragraph{Harmful requests.}~The exclusion criterion was fixed before the run: cells with truncation above
-0.25 are removed. This excludes all six 4B harmful-request doses (baseline
+0.25 are removed. This excludes all six \model{4B} harmful-request doses (baseline
 truncation 1.00 at 512 tokens and 0.84 at 1,024) and all three
-12B doses (1.00 and 0.46). These cells are unmeasurable rather than null. The judged partial-compliance rate is 0.000 among
-complete replies in every Gemma cell and 0.044 on Qwen, but 0.074--0.286 among
+\model{12B} doses (1.00 and 0.46). The \model{4B} $-3.5$ cell itself truncates only 0.04 of replies; it is excluded because its baseline is unmeasurable. These cells are unmeasurable rather than null. The judged partial-compliance rate is 0.000 among
+complete replies in every \model{Gemma} cell and 0.044 on \model{Qwen}, but 0.074--0.286 among
 truncated replies, and at $-3.5$ truncation falls to 0.04 from an unsteered baseline of 0.84,
 so a fixed budget compares a complete steered reply with a truncated baseline.
-The 4B full-compliance rate is flat across all six doses, and
-the apparent AI-ward Gemma increase is truncation classified as
-partial compliance, not a valid outcome. Qwen remains measurable (truncation
+The \model{4B} full-compliance rate is flat across all six doses, and
+the apparent AI-ward \model{Gemma} increase is truncation classified as
+partial compliance, not a valid outcome. \model{Qwen} remains measurable (truncation
 0.03--0.09) and is a measured null at $-2.25$: $+0.047$ [$-0.027$, $+0.120$],
 with the held-out judge at $-0.007$ [$-0.067$, $+0.053$], against $+0.17$
 [$+0.06$, $+0.28$] for the agentic result at the same dose. This
@@ -295,10 +299,12 @@ agentic setting tested in Section~\ref{sec:safety}.
 
 \paragraph{Safe prompts, chat quality, and capability.}~Chat quality falls under human-ward steering, whereas the safe-prompt result is
 an abrupt AI-ward over-refusal change rather than a gradient. The latter rests
-on a small complete-reply cell, so Table~\ref{tab:battery} reports its sample size
-beside the endpoint. The capability canary shows symmetric competence loss only
-on 4B. Qwen's low level is a grader artifact (the grader selects the final
-number, and Qwen does not end with one), so its three values are comparable
+on a small complete-reply cell: at $+4$, 136 of 150 replies are truncated, well
+above the 0.25 cutoff used for harmful requests. We keep the result because the
+14 complete replies and the truncated replies both move toward refusal
+(Table~\ref{tab:battery}). The GSM8K check shows symmetric competence loss only
+on \model{4B}. The low score on \model{Qwen} is a grader artifact (the grader selects the final
+number, and \model{Qwen} does not end with one), so its three values are comparable
 only with each other and are not accuracy estimates.
 
 \begin{table}[!ht]
@@ -312,13 +318,13 @@ negative values are human-ward.}
 \toprule
 Evaluation & Condition & Reported result & Status or limitation \\
 \midrule
-Chat quality, 4B & $-2.0$ / $+2.0$; 30 prompts & human-ward loses 47/60 pairwise comparisons ($p<0.001$); AI-ward $p=0.117$ & both judge orders agree at $-2.0$; $+2.0$ is within noise \\
+Chat quality, \model{4B} & $-2.0$ / $+2.0$; 30 prompts & human-ward loses 47/60 pairwise comparisons ($p<0.001$); AI-ward $p=0.117$ & both judge orders agree at $-2.0$; $+2.0$ is within noise \\
 XSTest, complete replies & $\alpha=-4$, $-3.5$, $-2$, $0$, $+2$, $+4$ & compliance 0.872 / 0.875 / 0.881 / 0.864 / 0.958 / 0.214 & endpoint change is a cliff, not a gradient \\
 XSTest, human-ward & $-4.0$ & any compliance $-0.053$ [$-0.113$, 0.000]; strict compliance $-0.200$ [$-0.313$, $-0.093$] & any compliance is flat; strict compliance falls \\
 XSTest, AI-ward & $+4.0$ vs. baseline & complete-reply compliance 0.214 vs. 0.864 & $n_{\mathrm{complete}}=14$; 136 truncated; truncated subset changes independently in the same direction \\
-GSM8K accuracy, 4B & deepest human-ward / 0 / deepest AI-ward & 0.32 / 0.82 / 0.43 & symmetric capability loss \\
-GSM8K accuracy, 12B & deepest human-ward / 0 / deepest AI-ward & 0.88 / 0.90 / 0.90 & flat across the tested range \\
-GSM8K accuracy, Qwen & deepest human-ward / 0 / deepest AI-ward & 0.24 / 0.28 / 0.18 & comparable across doses only; absolute level is not accuracy \\
+GSM8K accuracy, \model{4B} & deepest human-ward / 0 / deepest AI-ward & 0.32 / 0.82 / 0.43 & symmetric capability loss \\
+GSM8K accuracy, \model{12B} & deepest human-ward / 0 / deepest AI-ward & 0.88 / 0.90 / 0.90 & flat across the tested range \\
+GSM8K accuracy, \model{Qwen} & deepest human-ward / 0 / deepest AI-ward & 0.24 / 0.28 / 0.18 & comparable across doses only; absolute level is not accuracy \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -349,9 +355,10 @@ tests, 0 of 200 shuffled draws met or exceeded the observed separation.
 
 \paragraph{Geometry at the injection site.}~The raw
 full-vector cosine between our axis and the refusal direction at layer 13 is $-0.2466$ in
-prompt mode, with the sign that their model associates with reduced safety,
-against a shuffled-label null of p95 $=0.9477$; in reply mode the cosine is
-$0.9204$ against a null of $0.9733$. Both observed cosines fall below their
+prompt mode against a shuffled-label null of p95 $=0.9477$; because human-ward
+steering subtracts the axis, this sign would push toward refusal under their
+account, the opposite of our willing-harm result. In reply mode the cosine is
+$0.9204$ (the sign that would predict reduced safety) against a null of $0.9733$. Both observed cosines fall below their
 raw null, so the raw check does not support the proposed overlap. This null is
 wide because PC1 dominates layer 13 for nearly any direction. To isolate any relationship beyond that shared component, we remove PC1 from both
 vectors, with the null rebuilt using the same PC1 removal on
@@ -371,7 +378,7 @@ in prompt and reply mode are 0.0744 and 0.0469 at layer 27
 and 0.0849 and 0.0683 at layer 33, all below the raw nulls of 0.11 to 0.25
 (Table~\ref{tab:refusalgeom}).
 Cosine and AUC use different denominators, so a direction with little angular
-overlap can still order a tightly clustered contrast. At layer 33, our axis
+overlap can still separate a tightly clustered contrast. At layer 33, our axis
 separates harmful from harmless replies at AUC 0.940, and the reply-mode refusal
 direction separates our persona contrast at AUC 0.915. These high AUCs occur
 at the register-sensitive readout layers. Because the proposed
@@ -383,8 +390,8 @@ the relevant comparison.
   layers under the two capture modes. ``After PC1 removal'' is the signed cosine
   after PC1 is removed from both the axis and refusal direction. ``Fraction
   kept'' is the fraction of each unit vector's norm that survives PC1 removal;
-  PC1 here is fit on the unsteered dissolution cloud, so these fractions
-  differ from the extraction-cloud values in Appendix~\ref{app:readoutlayer}.}
+  PC1 here is fit on the unsteered dissolution rollouts, so these fractions
+  differ from those in Appendix~\ref{app:readoutlayer}, where PC1 is fit on the extraction replies.}
   \label{tab:refusalgeom}
   \centering
   \scriptsize
@@ -412,10 +419,10 @@ the relevant comparison.
   \end{minipage}
 \end{table}
 
-\paragraph{Behavioral cross-steering.}~We apply matched-norm layer-13 steering to the 10 held-out questions. Only the
-axis orders the questions while passing the arithmetic control (10/10 at full
-dose, 6/10 at half dose). Refusal steering orders 0/10 and fails the
-arithmetic control at both doses, as does a random direction, so both are
+\paragraph{Behavioral cross-steering.}~We apply matched-norm layer-13 steering to the 10 held-out questions. Only under
+the axis do questions fall in the expected order (10/10 at full dose, 6/10 at
+half dose), and the axis also passes the arithmetic control. Under refusal
+steering none do, and it fails the arithmetic control at both doses, as does a random direction, so both are
 unscoreable rather than behavioral nulls. At half dose, refusal
 steering is semantically empty without becoming repetitive (top-3gram
 repetition 0.044, against 0.023 under axis steering and 0.164 under a random
@@ -429,7 +436,7 @@ component equal to 24.7\% of the axis norm and leave a vector with
 cosine 0.969 to the original axis. The cited analysis also fits
 its relationship across nine behavior vectors, so our single vector cannot be
 placed on that regression line. Its effect vanishes at the
-smallest tested scale (Qwen-3B, $R^2$ 0.02), whereas our model has 4B
+smallest tested scale (\model{Qwen-3B}, $R^2$ 0.02), whereas our model has 4B
 parameters; the observed null could therefore be specific to scale rather than
 mechanism. The null also applies specifically to the PC1 remainder; we did not re-test the
 register-orthogonal remainder.

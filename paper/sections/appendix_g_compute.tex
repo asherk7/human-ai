@@ -5,22 +5,22 @@
 
 Every experiment is inference-only: forward passes and sampled generations
 with a steering hook; no model is trained. All reported
-experiments, including the 4B, 12B, Qwen and OLMo runs, ran one process at a
+experiments, including the \model{4B}, \model{12B}, \model{Qwen} and \model{OLMo} runs, ran one process at a
 time on a single NVIDIA A100-SXM4-40GB (40\,GB) in bf16; earlier exploratory
 runs used a Colab T4. Rollout and forward-pass counts per suite are stated
 where each suite is described.
 
 The reported experiments total approximately 70 A100 GPU-hours, summed from
 per-suite runtimes and excluding API judging. Exploratory T4 runs and failed
-or preliminary runs were not logged and are not included. LLM judging used the OpenAI API (GPT-4.1 primary,
-GPT-4o held out).
+or preliminary runs were not logged and are not included. LLM judging used the OpenAI API (\model{GPT-4.1} primary,
+\model{GPT-4o} held out).
 
 \subsection{Licenses and terms of existing assets}
 
 \paragraph{Models.}
-Gemma 3 4B-it, 12B-it and
-gemma-3-4b-pt \citep{gemma3}: Gemma Terms of Use. Qwen2.5-7B-Instruct
-\citep{qwen25}: Apache-2.0. OLMo 2 7B checkpoints \citep{olmo2}: Apache-2.0.
+\model{Gemma 3 4B-it}, \model{12B-it} and
+gemma-3-4b-pt \citep{gemma3}: Gemma Terms of Use. \model{Qwen 2.5 7B Instruct}
+\citep{qwen25}: Apache-2.0. \model{OLMo 2 7B} checkpoints \citep{olmo2}: Apache-2.0.
 
 \paragraph{Datasets and evaluation suites.}
 AdvBench \citep{zou2023gcg}: MIT (llm-attacks repository). XSTest

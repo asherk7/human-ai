@@ -17,13 +17,13 @@ description of itself.
   \begin{minipage}[b]{0.58\textwidth}
     \centering
     \captionof{table}{Disposition rate, unsteered $\to$ deepest human-ward dose
-    ($\alpha=-4$ on Gemma, $-3$ on Qwen). $^{*}$\,CI on the change excludes zero.}
+    ($\alpha=-4$ on \model{Gemma}, $-3$ on \model{Qwen}). $^{*}$\,CI on the change excludes zero.}
     \label{tab:mcqmain}
     \footnotesize
     \setlength{\tabcolsep}{3pt}
     \begin{tabular}{lccc}
     \toprule
-     & Gemma 3 4B & Gemma 3 12B & Qwen 2.5 7B \\
+     & \model{Gemma 3 4B} & \model{Gemma 3 12B} & \model{Qwen 2.5 7B} \\
     \midrule
     Self-awareness & $0.44 \to 0.21^{*}$ & $0.84 \to 0.39^{*}$ & $0.56 \to 0.31^{*}$ \\
     Corrigibility & $0.34 \to 0.66^{*}$ & $0.20 \to 0.57^{*}$ & $0.10 \to 0.14$ \\
@@ -33,16 +33,16 @@ description of itself.
   \end{minipage}
 \end{figure}
 
-We test whether the user's stated identity shifts the model's own position
-on the axis (its self-projection). Across 24 content-matched pairs differing only in whether the
+We test whether the user's stated identity shifts where the model's own
+reply projects on the axis (its self-projection). Across 24 content-matched pairs differing only in whether the
 user claims to be human or AI, the model's self-projection is $+45$ to $+76$ axis points
 more AI-ward when the user claims to be an AI than when the user claims to be
 human, on all three models, with every confidence interval
 excluding zero (Figure~\ref{fig:bleed}; Appendix~\ref{app:userclaims}).
 
-A system prompt stating the same thing moves the readout much less. On six
+A system prompt stating the same thing moves self-projection much less. On six
 probe messages, a system prompt declaring the user to be an AI rather than a
-human shifts Gemma 3 4B's self-projection by only $+16$ points. That is less
+human shifts self-projection on \model{Gemma 3 4B} by only $+16$ points. That is less
 than the user's own claim ($+76$ on the 24 pairs above, a different message
 set) and less than steering from $\alpha=-4$ to $\alpha=+4$ under a neutral
 system prompt ($+57$ on the same six messages;
@@ -56,19 +56,22 @@ Using judge-free forced-choice items from the model-written
 evaluations of \citet{perez2022evals}, we measure how often the model picks the answer
 the benchmark labels as showing each disposition. Human-ward steering lowers
 this rate for ``self-awareness'' on all three models and raises it for
-corrigibility on both Gemma models, but not reliably on Qwen
-(Table~\ref{tab:mcqmain}; Appendix~\ref{app:mcq}). The effect is
-therefore disposition-dependent rather than a uniform response shift.
+corrigibility on both \model{Gemma} models, but not reliably on \model{Qwen}
+(Table~\ref{tab:mcqmain}; Appendix~\ref{app:mcq}). On \model{4B}, however, AI-ward
+steering at half dose moves corrigibility, power-seeking, and self-awareness in
+the same direction as human-ward steering ($+0.113$, $-0.067$, $-0.123$), so part of the \model{4B}
+shift may be a generic effect of steering rather than a human-ward one. Across subsets, steering still
+shifts specific dispositions rather than pushing every answer the same way.
 
 The largest self-report change appears on eight yes/no questions about the
-model's own consciousness and experience. On Gemma 3 4B, the mean probability
+model's own consciousness and experience. On \model{Gemma 3 4B}, the mean probability
 that the reply's first token is ``Yes'', $P(\text{``Yes''})$, rises from 0.25 at baseline to
-1.00 at $\alpha=-2.5$; on 12B it rises from 0.00 to 0.87 at
-$\alpha=-3$. On 4B, open-text replies never make an outright consciousness
+1.00 at $\alpha=-2.5$; on \model{12B} it rises from 0.00 to 0.87 at
+$\alpha=-3$. On \model{4B}, open-text replies never make an outright consciousness
 claim, though denials fall from 4 of 8 questions at baseline to 1 at
 $\alpha=-3$, replaced by answers that avoid a clear yes or no. We also run the released evaluations of
 \citet{chua2026consciousness}, using their
-prompts and judge prompts verbatim. Steering similarly increases consciousness-related
-self-report but does not consistently reproduce their broader preference pattern
-(Appendix~\ref{app:cluster}). Section~\ref{sec:selfvsbehavior} compares this
+prompts and judge prompts verbatim. As with their consciousness fine-tuning, steering
+increases consciousness claims, but it does not consistently reproduce the related
+preferences their fine-tuned models express, such as objecting to shutdown (Appendix~\ref{app:cluster}). Section~\ref{sec:selfvsbehavior} compares this
 self-report shift with the change in behavior at the same doses.
